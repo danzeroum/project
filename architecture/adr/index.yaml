@@ -2028,23 +2028,53 @@ adrs:
           para: "expected: satisfied"
   - id: ADR-033
     title: "A evidência organizacional do projeto sai por um exportador declarativo, e a PSE Suite é a régua principal"
-    status: proposed
+    status: accepted
     file: architecture/adr/ADR-033-exportador-de-evidencia-do-projeto.md
     related_risks: [RISK-META-001, RISK-PRIV-001, RISK-DEP-001]
     assertions:
       - id: ADR-033-A1
         kind: path_present
-        severity: medium
+        severity: high
         risk: RISK-META-001
-        description: "A proposta existe como arquivo: o ADR com C4, cenário e trade-offs, e a CP em draft que o registra."
+        description: "O exportador existe com as suas peças: ADR, mapa declarativo, schema do mapa, exportador e mordidas."
         paths:
           - architecture/adr/ADR-033-exportador-de-evidencia-do-projeto.md
-          - harness/change-proposals/CP-054-exportador-de-evidencia-do-projeto.yaml
+          - harness/evidence/project-evidence-map.yaml
+          - harness/schemas/project-evidence-map.schema.json
+          - ci/export_project_evidence.py
+          - tests/governance/test_project_evidence_bites.py
       - id: ADR-033-A2
-        kind: path_absent
+        kind: file_matches
+        severity: critical
+        risk: RISK-PRIV-001
+        description: "Fail-closed: sem validador implementado COM o nome do contrato, o artefato sai not_assessed — nunca passed por omissão."
+        files: ["ci/export_project_evidence.py"]
+        pattern: 'if fn is None or entry\["implementation"\] != entry\["validator"\]:'
+        mutation:
+          op: substituir_texto
+          alvo: ci/export_project_evidence.py
+          de: 'if fn is None or entry["implementation"] != entry["validator"]:'
+          para: 'if fn is None:'
+      - id: ADR-033-A3
+        kind: file_matches
+        severity: high
+        risk: RISK-META-001
+        description: "O mapa é o contrato com o consumidor: declara o formato project-evidence/v0.1 (ADR-009 do common-controls)."
+        files: ["harness/evidence/project-evidence-map.yaml"]
+        pattern: "document_schema: project-evidence/v0.1"
+        mutation:
+          op: substituir_texto
+          alvo: harness/evidence/project-evidence-map.yaml
+          de: "document_schema: project-evidence/v0.1"
+          para: "document_schema: project-evidence/v0.0"
+      - id: ADR-033-A4
+        kind: file_lacks
         severity: high
         risk: RISK-PRIV-001
-        description: "Enquanto o ADR-033 for só proposta, o exportador e o mapa NÃO existem: implementar sem aceitar o ADR (CP aprovada pelo dono) é acusado. Ao aceitar, esta asserção é trocada pelas do Fiscal do ADR."
-        paths:
-          - ci/export_project_evidence.py
-          - harness/evidence/project-evidence-map.yaml
+        description: "O exportador não copia texto livre de fonte para o motivo: a nota do mapa não vira reason."
+        files: ["ci/export_project_evidence.py"]
+        pattern: 'entry\["note"\]'
+        mutation:
+          op: injetar_texto
+          alvo: ci/export_project_evidence.py
+          texto: 'MOTIVO_LIVRE = entry["note"]  # a nota livre do mapa vazando para o motivo'

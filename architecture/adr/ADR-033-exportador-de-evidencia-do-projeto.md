@@ -1,6 +1,6 @@
 # ADR-033 — A evidência organizacional do projeto sai por um exportador declarativo, e a PSE Suite é a régua principal
 
-**Status:** proposed · **Data:** 2026-12-02 · **Proposta:** CP-054 (draft — arquitetura, sem código)
+**Status:** accepted · **Data:** 2026-12-02 · **Proposta:** CP-054 (arquitetura) · **Aceito e implementado:** CP-055
 
 > Método: documentação em níveis C4 (Contexto, Contêiner, Componente, Código) com um cenário em
 > sequência; atributos de qualidade explícitos; e as duas leis — *toda decisão tem seu preço* e *uma
@@ -100,6 +100,10 @@ texto livre ou mensagem de erro com valor. O fiscal `ci/audit_lgpd.py` passa a v
 saída.
 
 ### 6. O que se pede ao `common-controls` (fora deste repositório, por proposta)
+
+**Levado em 02/12/2026:** danzeroum/common-controls#20 (ADR-009 de lá) implementa os três pedidos — schema
+`project-evidence/v0.1`, recusa por sujeito/hash diferentes e `freshness_days` para `source: project`. O exportador
+daqui já emite exatamente esse formato.
 
 1. um schema para o documento (`project-evidence/v0.1`) com `subject` (repositório, commit,
    `scope_fingerprint`) e `integrity.canonical_hash` pelo ADR-002 de lá;
@@ -225,8 +229,14 @@ sequenceDiagram
 
 ## Fiscal
 
-Hoje (proposed): ADR-033-A1 confere que a proposta existe, e ADR-033-A2 acusa se o exportador ou o
-mapa aparecerem antes de o ADR ser aceito. Asserções previstas para a aceitação (CP de implementação): `path_present` do exportador, do mapa e
-dos testes; `file_matches` do mapa declarando os 12 artefatos; mordidas de teste para as linhas da
-tabela da seção 2; e `file_lacks` de valores de campo na saída de exemplo. Na aceitação, a ADR-033-A2
-sai (o exportador passa a existir) e entram estas.
+- **ADR-033-A1** (`path_present`): ADR, mapa, schema do mapa, exportador e mordidas existem.
+- **ADR-033-A2** (`file_matches`, com mutação): a regra fail-closed — sem validador implementado *com o nome do
+  contrato*, o artefato sai `not_assessed`.
+- **ADR-033-A3** (`file_matches`, com mutação): o mapa declara `project-evidence/v0.1`.
+- **ADR-033-A4** (`file_lacks`): a nota livre do mapa nunca vira `reason` na saída.
+- Mordidas em `tests/governance/test_project_evidence_bites.py`: uma por linha da tabela da seção 2, mais
+  determinismo, amarração ao commit, hash do ADR-009, só-metadados e `source_sha256`. As regras de vencimento,
+  de nome do validador e de fora-de-escopo foram desligadas à mão e os testes acusaram.
+
+Enquanto este ADR era `proposed`, a antiga ADR-033-A2 (`path_absent`) acusava o exportador antes da hora; ela
+saiu na aceitação (CP-055), como previsto.

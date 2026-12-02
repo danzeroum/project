@@ -1,0 +1,68 @@
+# Mudança proposta: aceitar o ADR-033 e implementar o exportador de evidência do projeto.
+# Declarada ANTES de executada (ADR-004). Schema: ../schemas/change-proposal.schema.json
+schema_version: "1.1"
+metadata_version: "1.0"
+source_of_truth: true
+generated_from: null
+
+proposal:
+  id: CP-055
+  title: "Exportador de evidência do projeto (ADR-033 aceito): mapa declarativo, classificação fail-closed e project-evidence/v0.1"
+  author_kind: agent
+  created_at: "2026-12-02T11:00:00Z"
+  status: approved
+  capabilities_affected: []
+  components_affected: []
+
+  paths_affected:
+    - ci/export_project_evidence.py
+    - ci/validate_metadata.py
+    - ci/generate_config_report.py
+    - harness/stages.yaml
+    - harness/evidence/project-evidence-map.yaml
+    - harness/schemas/project-evidence-map.schema.json
+    - tests/governance/test_project_evidence_bites.py
+    - architecture/adr/ADR-033-exportador-de-evidencia-do-projeto.md
+    - architecture/adr/index.yaml
+    - harness/change-proposals/CP-054-exportador-de-evidencia-do-projeto.yaml
+    - governance/conformance-review.yaml
+    - docs/schema-reference.md
+    - docs/metadata-graph.md
+    - docs/configuracao/config.json
+    - docs/configuracao/index.html
+
+  risk_assessment:
+    level: high
+    risks:
+      - RISK-PRIV-001
+      - RISK-META-001
+      - RISK-DEP-001
+    rationale: >
+      O DONO PEDIU (02/12/2026): aceitar o ADR-033 e implementar o exportador. Esta CP o faz, e
+      substitui a CP-054 (só arquitetura).
+      O QUE ENTRA. (1) harness/evidence/project-evidence-map.yaml, com schema próprio, registrado em
+      ci/validate_metadata.py: os 12 artefatos que o common-controls exige (main 2a71365), conferidos
+      par a par contra os controles de lá. (2) ci/export_project_evidence.py: classificação na ordem
+      sem-fonte → fonte-ausente → parecer-vencido (mesmo cálculo do audit_lgpd) → fora-de-escopo
+      (controller.role: none) → sem-validador-com-o-nome-do-contrato → validador. Só o último pode dar
+      passed. (3) Saída project-evidence/v0.1, igual ao schema do common-controls#20 (ADR-009 de lá):
+      subject com o commit, hash canônico na raiz, só metadados (motivo de vocabulário fechado; erro de
+      schema diz o caminho, nunca o valor).
+      O RESULTADO HOJE, NO MOLDE. 1 passed (security/dependencies.yaml, validado contra o schema do
+      projeto) e 11 not_assessed, cada um com motivo. É o resultado honesto: o molde declara não tratar
+      dado pessoal e não tem os demais artefatos.
+      ADR-033 PASSA A accepted. A asserção path_absent que barrava o código antes da aceitação sai; entram
+      A1 (peças presentes), A2 (fail-closed, com mutação), A3 (formato do contrato, com mutação) e A4 (a
+      nota livre do mapa nunca vira motivo).
+      POR QUE `high`. Cria uma superfície nova de evidência que outro sistema consome para dizer se um
+      controle está satisfeito; um erro aqui seria "verde" falso fora deste repositório.
+
+  required_gates:
+    - metadata-validation
+    - unit-tests
+
+  tests_required:
+    - tests/governance/test_project_evidence_bites.py
+
+  human_approval_required: true
+  change_mode: pull_request

@@ -48,6 +48,8 @@ DOCS = [
     # CP-051 — o assurance lock de evidência candidata: matriz → schema próprio. Uma entrada em
     # DOCS porque é metadado UM arquivo → UM schema, como os demais.
     ("harness/suite-contract/evidence-bundle/compatibility-matrix.yaml", "assurance-lock.schema.json"),
+    # CP-055 (ADR-033) — o mapa da evidência de projeto: dado, não código, e por isso com schema próprio.
+    ("harness/evidence/project-evidence-map.yaml", "project-evidence-map.schema.json"),
 ]
 
 # Propostas de mudança: artefatos versionados validados por schema + semântica.

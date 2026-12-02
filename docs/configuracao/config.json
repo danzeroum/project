@@ -835,6 +835,28 @@
       ]
     },
     {
+      "field": "artifacts.freshness",
+      "pointer": "/properties/artifacts/items/properties/freshness",
+      "file": "project-evidence-map.schema.json",
+      "group": "governança",
+      "values": [
+        "none",
+        "privacy_review_fingerprint"
+      ],
+      "note": "privacy_review_fingerprint: vencido quando o scope_fingerprint do parecer diverge do estado atual."
+    },
+    {
+      "field": "artifacts.scope_rule",
+      "pointer": "/properties/artifacts/items/properties/scope_rule",
+      "file": "project-evidence-map.schema.json",
+      "group": "governança",
+      "values": [
+        "none",
+        "controller_none"
+      ],
+      "note": "controller_none: fora de escopo quando governance/data-inventory.yaml declara controller.role: none."
+    },
+    {
       "field": "business.criticality",
       "pointer": "/properties/business/properties/criticality",
       "file": "project.schema.json",
@@ -2083,7 +2105,7 @@
         }
       ],
       "group": "governança",
-      "example": "sha256:93c54f4f88b0cc459e9b3727c60a370b9c4ba477ab03c233abfa599523a92867"
+      "example": "sha256:17907b2bcc0a7d41888502046b77f7674530bac06ae528a8deab2c8e75ad3812"
     },
     {
       "pattern": "^(/[^/]*)*$",
@@ -2180,6 +2202,35 @@
       "group": "governança"
     },
     {
+      "pattern": "^CTRL-[A-Z]{3}-[0-9]{3}$",
+      "used_in": [
+        {
+          "file": "project-evidence-map.schema.json",
+          "field": "artifacts.control",
+          "pointer": "/properties/artifacts/items/properties/control"
+        }
+      ],
+      "group": "governança",
+      "example": "CTRL-INV-001"
+    },
+    {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "used_in": [
+        {
+          "file": "project-evidence-map.schema.json",
+          "field": "artifacts.implementation",
+          "pointer": "/properties/artifacts/items/properties/implementation"
+        },
+        {
+          "file": "project-evidence-map.schema.json",
+          "field": "artifacts.validator",
+          "pointer": "/properties/artifacts/items/properties/validator"
+        }
+      ],
+      "group": "governança",
+      "example": "mold"
+    },
+    {
       "pattern": "^(CAP|CMP|IFC|UI|REQ)-[A-Z0-9]+(-[A-Z0-9]+)*$",
       "used_in": [
         {
@@ -2254,7 +2305,7 @@
         }
       ],
       "group": "identidade",
-      "example": "sha256:93c54f4f88b0cc459e9b3727c60a370b9c4ba477ab03c233abfa599523a92867"
+      "example": "sha256:17907b2bcc0a7d41888502046b77f7674530bac06ae528a8deab2c8e75ad3812"
     },
     {
       "pattern": "^harness/releases/v[0-9]+\\.[0-9]+\\.[0-9]+\\.manifest\\.json$",
@@ -2498,6 +2549,11 @@
           "pointer": "/properties/interfaces/items/properties/derived_from/properties/repo"
         },
         {
+          "file": "project-evidence-map.schema.json",
+          "field": "contract.consumer",
+          "pointer": "/properties/contract/properties/consumer"
+        },
+        {
           "file": "project.schema.json",
           "field": "target.repo",
           "pointer": "/properties/target/properties/repo"
@@ -2715,6 +2771,36 @@
       "value": "revisao-lgpd"
     },
     {
+      "field": "contract.document_schema",
+      "pointer": "/properties/contract/properties/document_schema",
+      "file": "project-evidence-map.schema.json",
+      "value": "project-evidence/v0.1"
+    },
+    {
+      "field": "generated_from",
+      "pointer": "/properties/generated_from",
+      "file": "project-evidence-map.schema.json",
+      "value": null
+    },
+    {
+      "field": "metadata_version",
+      "pointer": "/properties/metadata_version",
+      "file": "project-evidence-map.schema.json",
+      "value": "1.0"
+    },
+    {
+      "field": "schema_version",
+      "pointer": "/properties/schema_version",
+      "file": "project-evidence-map.schema.json",
+      "value": "1.0"
+    },
+    {
+      "field": "source_of_truth",
+      "pointer": "/properties/source_of_truth",
+      "file": "project-evidence-map.schema.json",
+      "value": true
+    },
+    {
       "field": "governance.default_change_mode",
       "pointer": "/properties/governance/properties/default_change_mode",
       "file": "project.schema.json",
@@ -2807,6 +2893,7 @@
       "evidence-reference.schema.json",
       "harness.schema.json",
       "ledger.schema.json",
+      "project-evidence-map.schema.json",
       "provenance.schema.json",
       "report.schema.json",
       "suite-contract-manifest.schema.json"
@@ -3345,6 +3432,12 @@
       "title": "governance/privacy-review.yaml — registro tipado do julgamento de privacidade"
     },
     {
+      "file": "project-evidence-map.schema.json",
+      "bytes": 2841,
+      "group": "governança",
+      "title": "harness/evidence/project-evidence-map.yaml — mapa declarativo da evidência de projeto (ADR-033)"
+    },
+    {
       "file": "project.schema.json",
       "bytes": 7877,
       "group": "identidade",
@@ -3707,7 +3800,8 @@
           "requirements-ci.txt",
           "harness/local_validate.sh",
           "harness/suite-contract",
-          "harness/suite-contract/evidence-bundle"
+          "harness/suite-contract/evidence-bundle",
+          "harness/evidence"
         ],
         "enforced_by": 5
       },
@@ -3767,7 +3861,7 @@
         "step": "metadados",
         "module": "validate_metadata",
         "argv": [],
-        "bytes": 52471,
+        "bytes": 52671,
         "doc": "Fiscal de metadados — LINTER de CI, não runner da harness."
       },
       {
@@ -3794,7 +3888,7 @@
         "argv": [
           "--check"
         ],
-        "bytes": 86746,
+        "bytes": 86801,
         "doc": "Painel de CONFIGURAÇÃO do repositório — o que já está decidido antes de alguém chegar."
       },
       {
@@ -3899,6 +3993,11 @@
         "module": "ci/env_guard.py",
         "bytes": 9833,
         "doc": "Higiene de ambiente — a denylist de harness.yaml aplicada ao ambiente REAL do processo."
+      },
+      {
+        "module": "ci/export_project_evidence.py",
+        "bytes": 9286,
+        "doc": "Exportador da evidência organizacional do projeto (ADR-033) → project-evidence/v0.1."
       },
       {
         "module": "ci/harness_lib.py",
@@ -4427,6 +4526,31 @@
         "file": "privacy-review.schema.json"
       },
       {
+        "o_que": "contract.document_schema = project-evidence/v0.1",
+        "porque": "const no contrato",
+        "file": "project-evidence-map.schema.json"
+      },
+      {
+        "o_que": "generated_from = null",
+        "porque": "const no contrato",
+        "file": "project-evidence-map.schema.json"
+      },
+      {
+        "o_que": "metadata_version = 1.0",
+        "porque": "const no contrato",
+        "file": "project-evidence-map.schema.json"
+      },
+      {
+        "o_que": "schema_version = 1.0",
+        "porque": "const no contrato",
+        "file": "project-evidence-map.schema.json"
+      },
+      {
+        "o_que": "source_of_truth = true",
+        "porque": "const no contrato",
+        "file": "project-evidence-map.schema.json"
+      },
+      {
         "o_que": "governance.default_change_mode = pull_request",
         "porque": "const no contrato",
         "file": "project.schema.json"
@@ -4609,7 +4733,7 @@
       },
       {
         "path": "architecture/adr/index.yaml",
-        "sha256": "a46b4c5830a1a5ad8c715f2ab277ea876484bbd1760d1e326e37e0536bd60d0f"
+        "sha256": "a96bf3b4146ff3eb666eb64741cb65c8aa85125a9ad1faa5cd688645a7a65aca"
       },
       {
         "path": "architecture/components.yaml",
@@ -4704,8 +4828,12 @@
         "sha256": "146f08c688ef5ad520e5d4b4047b031d391a872ba709ee0c4828adac7391c13c"
       },
       {
+        "path": "ci/export_project_evidence.py",
+        "sha256": "bebdd6deaf317d82ad55ed2723fdb1094cc2c11bf21c2f567acd8f4112209cdf"
+      },
+      {
         "path": "ci/generate_config_report.py",
-        "sha256": "343c8b3c06248830703de50b3466f5a3d1176b50e123e0c28044f3e0784e5652"
+        "sha256": "803e24886ebbac761330f74e2188d1db2dfded0db75b569f6ab5bb7b94b6b819"
       },
       {
         "path": "ci/generate_graph.py",
@@ -4749,7 +4877,7 @@
       },
       {
         "path": "ci/validate_metadata.py",
-        "sha256": "d58b46a2f094c145ef29b275cdab8689f08917d50b2ce8be01303f71095934ce"
+        "sha256": "8ec7b2496f4046f25b8a54b3cdb78117e39abcd46a0e312226ca5b7dd75368f3"
       },
       {
         "path": "ci/verify_approval.py",
@@ -4769,7 +4897,7 @@
       },
       {
         "path": "governance/conformance-review.yaml",
-        "sha256": "fc27697782ac8313a4eb4579c891f5a2295f6374e744166752b1604add66f217"
+        "sha256": "cf854978697cbebea546cd763c5a1669902690090d20659f5e6606ac440ac0d6"
       },
       {
         "path": "governance/data-inventory.yaml",
@@ -4782,6 +4910,10 @@
       {
         "path": "governance/risk-register.yaml",
         "sha256": "92c914de130ed532e187f048ac19125ed14278a769be46d20318c12833c8d76d"
+      },
+      {
+        "path": "harness/evidence/project-evidence-map.yaml",
+        "sha256": "d5893deccf45f8ec218bb5f13ac0af786b13158b5615ef60414f5079910ec0df"
       },
       {
         "path": "harness/harness.yaml",
@@ -4972,6 +5104,10 @@
         "sha256": "4ae634f8c617e64621f5d5506bf89d43b47a1c00e25f1070538476a6c8d53639"
       },
       {
+        "path": "harness/schemas/project-evidence-map.schema.json",
+        "sha256": "d4e814a565b695f0ca62488b834a42f79b809d4cb73972b269761452d862da41"
+      },
+      {
         "path": "harness/schemas/project.schema.json",
         "sha256": "0df98f32e5b418529a713a6569a8a0c9d7eba27cde8be067cb1347144d9151d0"
       },
@@ -5025,7 +5161,7 @@
       },
       {
         "path": "harness/stages.yaml",
-        "sha256": "774b7945ae2c497ed0707c29cb56b64c740f74193488711cd0b07597b8bc2949"
+        "sha256": "090171de8ef63147924f109ec8ebad480e0d399ad15a08f8106f02a131c59065"
       },
       {
         "path": "harness/suite-contract/contract-v1/contract-manifest.json",
@@ -5072,7 +5208,7 @@
         "sha256": "92bde6e8055c324985b7cdeb183c22a8b88a165b3fea4c0e9e007a9755a7c1e4"
       }
     ],
-    "inputs_fingerprint": "sha256:cce53c3ab964530d1cc51d8ca30a2446b9e1d5f71a0f106a50cf184a987111ce",
+    "inputs_fingerprint": "sha256:3125ae908b542ea632d837e06f7cbea19ea79c372435793e0175c876903feda4",
     "commit": {
       "embedded": false,
       "onde": "harness/reports/config-report.json"
