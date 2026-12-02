@@ -1,0 +1,108 @@
+# Mapa declarativo da evidência de projeto (ADR-033). DADO, não código: o exportador
+# ci/export_project_evidence.py só lê este arquivo. Acrescentar ou mudar um artefato é editar
+# aqui, sob revisão (harness/ é protected_path) — nunca o exportador.
+#
+# Regra de ouro: nada vira 'passed' por omissão. Fonte ausente, fora de escopo, parecer vencido ou
+# 'implementation: null' saem not_assessed, com motivo. Correspondência entre um arquivo daqui e
+# um artefato de lá só entra quando comprovada (regra 4 do repositório): onde é só palpável, a
+# nota diz 'a confirmar' e a implementação fica null.
+#
+# Schema: ../schemas/project-evidence-map.schema.json
+schema_version: "1.0"
+metadata_version: "1.0"
+source_of_truth: true
+generated_from: null
+
+contract:
+  consumer: danzeroum/common-controls
+  document_schema: project-evidence/v0.1
+  names_from: "controls/*.yaml do common-controls, main 2a71365 (02/12/2026)"
+
+artifacts:
+  - artifact: privacy/ropa.yaml
+    validator: ropa_approved_schema
+    control: CTRL-INV-001
+    sources: [governance/data-inventory.yaml]
+    implementation: null
+    scope_rule: controller_none
+    freshness: none
+    note: "O inventário existe, mas não registra aprovação; 'approved' não é comprovável aqui."
+  - artifact: privacy/legal-basis-opinion.yaml
+    validator: legal_basis_opinion_schema
+    control: CTRL-BAS-001
+    sources: [governance/privacy-review.yaml]
+    implementation: null
+    scope_rule: controller_none
+    freshness: privacy_review_fingerprint
+    note: "O parecer é de proporcionalidade, não de base legal; correspondência a confirmar com quem decide."
+  - artifact: privacy/consent-notice.yaml
+    validator: consent_notice_approved_schema
+    control: CTRL-CON-001
+    sources: []
+    implementation: null
+    scope_rule: controller_none
+    freshness: none
+  - artifact: privacy/retention-schedule.yaml
+    validator: retention_schedule_schema
+    control: CTRL-RET-001
+    sources: []
+    implementation: null
+    scope_rule: controller_none
+    freshness: none
+  - artifact: security/key-management-policy.yaml
+    validator: key_policy_schema
+    control: CTRL-CRY-001
+    sources: []
+    implementation: null
+    scope_rule: none
+    freshness: none
+  - artifact: security/access-review.yaml
+    validator: access_review_schema
+    control: CTRL-ACC-001
+    sources: []
+    implementation: null
+    scope_rule: none
+    freshness: none
+  - artifact: privacy/dpa-register.yaml
+    validator: dpa_signed_register_schema
+    control: CTRL-TPR-001
+    sources: []
+    implementation: null
+    scope_rule: controller_none
+    freshness: none
+  - artifact: privacy/international-transfer-basis.yaml
+    validator: transfer_basis_schema
+    control: CTRL-XFR-001
+    sources: [governance/data-inventory.yaml]
+    implementation: null
+    scope_rule: controller_none
+    freshness: none
+  - artifact: privacy/data-subject-procedure.yaml
+    validator: dsr_procedure_schema
+    control: CTRL-TIT-001
+    sources: [governance/data-inventory.yaml]
+    implementation: null
+    scope_rule: controller_none
+    freshness: none
+  - artifact: ai/impact-assessment.yaml
+    validator: ai_impact_assessment_schema
+    control: CTRL-AIE-001
+    sources: []
+    implementation: null
+    scope_rule: none
+    freshness: none
+  - artifact: ai/ai-use-policy.yaml
+    validator: ai_use_policy_schema
+    control: CTRL-AIS-001
+    sources: []
+    implementation: null
+    scope_rule: none
+    freshness: none
+  - artifact: security/dependencies.yaml
+    validator: dependency_inventory_schema
+    control: CTRL-DEP-001
+    sources: [security/dependencies.yaml]
+    implementation: dependency_inventory_schema
+    scope_rule: none
+    freshness: none
+    note: "Valida contra harness/schemas/dependencies.schema.json — o único artefato que o molde comprova."

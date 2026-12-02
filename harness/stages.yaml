@@ -281,6 +281,9 @@ stages:
       # CI-HARNESS porque é metadado de governança: quem pode usar bundle de produtor não
       # releaseado, e onde.
       - "harness/suite-contract/evidence-bundle"
+      # CP-055 — o mapa da evidência de projeto (ADR-033). Mesma etapa e mesmo motivo do assurance
+      # lock acima: metadado de governança sobre que evidência sai daqui, e como.
+      - "harness/evidence"
     enforced_by:
       - kind: ci_script
         ref: ci/validate_all.py

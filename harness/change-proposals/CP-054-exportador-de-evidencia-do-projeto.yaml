@@ -1,7 +1,8 @@
 # Mudança proposta: arquitetura do exportador de evidência organizacional (ADR-033, proposed).
 # Declarada ANTES de executada (ADR-004). Schema: ../schemas/change-proposal.schema.json
 #
-# DRAFT de propósito: esta proposta registra só a ARQUITETURA. A implementação (exportador, mapa,
+# SUPERSEDED pela CP-055 (02/12/2026), que aceitou o ADR-033 e implementou o exportador.
+# Era DRAFT de propósito: esta proposta registrava só a ARQUITETURA. A implementação (exportador, mapa,
 # testes de mordida, asserções do ADR) entra numa CP própria, aprovada pelo dono, que aceita o
 # ADR-033. Nada de código em ci/ nem em harness/evidence/ é tocado aqui.
 schema_version: "1.1"
@@ -14,7 +15,7 @@ proposal:
   title: "Arquitetura do exportador de evidência do projeto para o common-controls (PSE Suite como régua principal)"
   author_kind: agent
   created_at: "2026-12-02T08:00:00Z"
-  status: draft
+  status: superseded
   capabilities_affected: []
   components_affected: []
 

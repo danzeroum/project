@@ -630,6 +630,32 @@ Um campo sem descrição aqui é um campo sem descrição **no schema**: o lugar
 | `review.issues[].consumed_by.ref` | string | sim |  |
 | `review.not_assessed` | array<string> | — | Categorias do checklist fora do material avaliado. Escopo honesto é requisito da skill: o que não foi visto entra aqui, nunca como 'sem achados'. |
 
+## `project-evidence-map.schema.json`
+
+**harness/evidence/project-evidence-map.yaml — mapa declarativo da evidência de projeto (ADR-033)**
+
+> Liga cada artefato que o common-controls exige (source: project) às fontes deste repositório e ao validador que o projeto implementa. É DADO, não código: acrescentar um artefato é editar este mapa sob revisão, não o exportador. O nome do validador vem do contrato do consumidor; 'implementation' nomeia a função do registro do exportador, e null significa 'não implementado' — o artefato sai not_assessed, nunca passed.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `schema_version` | const(1.0) | sim |  |
+| `metadata_version` | const(1.0) | sim |  |
+| `source_of_truth` | const(True) | sim |  |
+| `generated_from` | const(None) | sim |  |
+| `contract` | object | sim |  |
+| `contract.consumer` | string | sim |  |
+| `contract.document_schema` | const(project-evidence/v0.1) | sim |  |
+| `contract.names_from` | string | sim | De onde vieram os nomes de artefato e validador (arquivo e commit do consumidor). |
+| `artifacts` | array<object> | sim |  |
+| `artifacts[].artifact` | string | sim | Caminho exigido pelo controle do consumidor. |
+| `artifacts[].validator` | string | sim |  |
+| `artifacts[].control` | string | sim |  |
+| `artifacts[].sources` | array<string> | sim | Arquivos deste repositório que podem sustentar o artefato. Vazio = o projeto não tem material. |
+| `artifacts[].implementation` | string | null | sim |  |
+| `artifacts[].scope_rule` | enum(none · controller_none) | sim | controller_none: fora de escopo quando governance/data-inventory.yaml declara controller.role: none. |
+| `artifacts[].freshness` | enum(none · privacy_review_fingerprint) | sim | privacy_review_fingerprint: vencido quando o scope_fingerprint do parecer diverge do estado atual. |
+| `artifacts[].note` | string | — |  |
+
 ## `project.schema.json`
 
 **project.yaml — manifesto de identidade do projeto**
