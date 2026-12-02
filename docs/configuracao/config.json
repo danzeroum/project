@@ -2083,7 +2083,7 @@
         }
       ],
       "group": "governança",
-      "example": "sha256:157630a71b92ee11d8e83774384a0cffba0c083d7f92d15f10719deaf99e4aa4"
+      "example": "sha256:c357b2069edd2c27ceaf66e7bd7729ad31bc3c0251f1223316495147bcdb2a77"
     },
     {
       "pattern": "^(/[^/]*)*$",
@@ -2254,7 +2254,7 @@
         }
       ],
       "group": "identidade",
-      "example": "sha256:157630a71b92ee11d8e83774384a0cffba0c083d7f92d15f10719deaf99e4aa4"
+      "example": "sha256:c357b2069edd2c27ceaf66e7bd7729ad31bc3c0251f1223316495147bcdb2a77"
     },
     {
       "pattern": "^harness/releases/v[0-9]+\\.[0-9]+\\.[0-9]+\\.manifest\\.json$",
@@ -4769,7 +4769,7 @@
       },
       {
         "path": "governance/conformance-review.yaml",
-        "sha256": "fadfe8597e0b2c119a088719c6231ea858f350d788fc8e5121b5029611922a08"
+        "sha256": "b1a702cb9832aba33612300983086c493d57b55a47079f827cf382d119839693"
       },
       {
         "path": "governance/data-inventory.yaml",
@@ -5072,7 +5072,7 @@
         "sha256": "92bde6e8055c324985b7cdeb183c22a8b88a165b3fea4c0e9e007a9755a7c1e4"
       }
     ],
-    "inputs_fingerprint": "sha256:5ded0b0a606f9d03abcb876a1716b9f731667625c99d1625300ce08bd06742b8",
+    "inputs_fingerprint": "sha256:bfc15bf458b0330ec7a113a5023bb08e4c0c43bcae9ccc118b345cd7d5d6ea34",
     "commit": {
       "embedded": false,
       "onde": "harness/reports/config-report.json"
