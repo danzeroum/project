@@ -1,0 +1,14 @@
+# Régua de privacidade: a PSE Suite (decisão do dono, 02/12/2026 — ADR-033, CP-056).
+# Padrão DECLARADO, nunca copiado. Pin exato (==), sem faixa: a superfície do que a régua procura
+# é dado de privacidade e segurança, e não pode mudar sozinha entre dois runs.
+#
+# Versão declarada = 0.24.0 (a versão no main de danzeroum/pse-suite, commit b5ed2a6, 02/12/2026).
+# A régua NÃO é publicada em índice, e a v0.24.0 AINDA NÃO TEM TAG: as tags públicas param na v0.3.0.
+# Por isso o caminho declarado na ficha (pse-suite @ git+{origin}@v{version}) ainda não resolve —
+# é exatamente o GAP-PRIV-INEXISTENTE (cláusula 2, release com manifesto), que só fecha quando o dono
+# publicar a tag com o MANIFESTO-v0.24.0.md. Até lá, instalação para análise (nunca CI estrito):
+#   pip install "git+https://github.com/danzeroum/pse-suite@b5ed2a67b82c8a24f3764006b7ac1572a3314240"
+#
+# Ao subir de versão: PR do projeto, com o laudo anterior e o novo lado a lado
+# (ver harness/policies/dependency-updates.md).
+pse-suite==0.24.0

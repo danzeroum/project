@@ -5,7 +5,7 @@ generated_from: null
 review:
   produced_by: agent
   agent: conformance
-  scope_fingerprint: sha256:17907b2bcc0a7d41888502046b77f7674530bac06ae528a8deab2c8e75ad3812
+  scope_fingerprint: sha256:59a383efe8b5db1a4d2b6157c529384833ff36396e1e6abd4a597c8e06b5a142
   findings:
   - id: CONF-001
     severity: low

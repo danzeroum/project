@@ -1,4 +1,10 @@
 # Ficha da privacy-suite — DECLARADA ANTES DE EXISTIR, e é esse o exercício.
+#
+# CP-056 (02/12/2026): a régua desta ficha é a PSE Suite (danzeroum/pse-suite), decisão do dono
+# registrada no ADR-033 — a régua principal deste projeto. O pin passou a existir
+# (requirements-privacy.txt) e o GAP-PRIV-SEM-PIN fechou. Continua `planned`: sem tag publicada,
+# o caminho de instalação não resolve, e ativar o consumo antes disso seria declarar uma régua que
+# o CI não consegue instalar — o GAP-PRIV-INEXISTENTE cobre exatamente isso.
 # Schema: ../schemas/suite-registry.schema.json · Contrato: ../suite-contract/contract-v1/
 #
 # Esta ficha é a prova de que a padronização aconteceu. Ela entra no registro, é validada pelo
@@ -25,6 +31,21 @@ suite:
   # nasceu, e é o GAP-QA-FONTE-UNICA dela.
   pin_source: requirements-privacy.txt
 
+  # CP-056 — COMO o pin resolve, declarado antes de resolver: a forma é a mesma da qa-suite
+  # (referência direta a TAG, nunca a branch). Hoje NÃO resolve: a v0.24.0 não tem tag. É o
+  # GAP-PRIV-INEXISTENTE abaixo, e é por isso que a ficha segue `planned`.
+  install:
+    method: direct-reference
+    spec: "pse-suite @ git+{origin}@v{version}"
+    origin_source: requirements-privacy.txt
+    decided_at: "2026-12-02"
+    rationale: >-
+      Mesma decisão da qa-suite e pelo mesmo motivo: a régua não é publicada em índice, e a
+      referência é a uma TAG porque a régua é a versão — `@main` faria dois laudos comparáveis
+      medirem réguas diferentes. Diferente da qa-suite, a tag desta versão ainda não existe: o
+      caminho está declarado e não resolve, e isso está coberto pelo GAP-PRIV-INEXISTENTE, não
+      escondido. Instalação por commit, para análise, está escrita em requirements-privacy.txt.
+
   # O schema PROÍBE entrypoint em status: planned. Sem a proibição, "planned" viraria o rótulo
   # confortável de quem já consome sem declarar consumo.
   plan_ref: harness/agents/privacy/AGENT.md
@@ -45,21 +66,16 @@ suite:
     anchored: false   # ver GAP-PRIV-INEXISTENTE
 
   gaps:
-    - id: GAP-PRIV-SEM-PIN
-      clause: pin-fonte-unica
-      description: >
-        REAGENDADO em 02/12/2026 (CP-052). Fato novo: a candidata a régua de privacidade é a pse-suite (v0.22.0 no main, sem tag publicada). Adotá-la como esta ficha é decisão do dono; até lá requirements-privacy.txt continua sem existir. Texto original: `requirements-privacy.txt` ainda não existe: a ficha declara o LUGAR da versão antes de
-        haver versão. É deliberado — decidir o lugar antes do conteúdo é o que impede a v0.1 de
-        nascer com a versão espalhada, que é o GAP-QA-FONTE-UNICA da qa-suite. O gap existe para
-        que 'planned' não vire o rótulo que dispensa a cláusula 1 para sempre.
-      declared_at: "2026-08-06"
-      due: "2027-03-02"
-      risk: RISK-PRIV-001
-
     - id: GAP-PRIV-INEXISTENTE
       clause: release-com-manifesto
       description: >
-        REAGENDADO em 02/12/2026 (CP-052). Fato novo: a pse-suite existe (v0.22.0, main 0c300e7) mas não tem release com tag desde a v0.3.0 — ADR-032: merge no main não é release, então a cláusula continua descumprida. Texto original: A régua não existe: não há v0.1 publicada, portanto não há manifesto a ancorar. O gap
+        ATUALIZADO em 02/12/2026 (CP-056). A régua EXISTE e foi ESCOLHIDA: é a pse-suite, pinada em
+        requirements-privacy.txt. O que falta é só a cláusula 2: não há tag v0.24.0 com
+        manifesto publicado (as tags param na v0.3.0) — ação do dono, com o comando no
+        MANIFESTO-v0.24.0.md da pse-suite. Ao existir: ancorar a release (release.anchored: true,
+        manifest_path) e fechar este gap. REAGENDADO antes em 02/12/2026 (CP-052). Fato novo da época:
+        a pse-suite existe (v0.22.0, main 0c300e7) mas não tem release com tag desde a v0.3.0 — ADR-032:
+        merge no main não é release, então a cláusula continua descumprida. Texto original: A régua não existe: não há v0.1 publicada, portanto não há manifesto a ancorar. O gap
         cobre a cláusula 2 enquanto o consumo é inativo, e vence junto com os da qa-suite para
         que a decisão sobre as duas réguas seja tomada de uma vez, e não uma de cada vez.
       declared_at: "2026-08-06"

@@ -154,7 +154,9 @@ stages:
   - id: STAGE-QA-CONFIG
     order: 10
     name: "Configuração declarativa de QA"
-    artifacts: ["tests/qa", "requirements-qa.txt", "harness/suites"]
+    # CP-056 — o pin da régua de privacidade (pse-suite) mora ao lado do pin da qa-suite: mesma
+    # cláusula 1 do contrato de régua, mesmo fiscal (ci/audit_suites.py).
+    artifacts: ["tests/qa", "requirements-qa.txt", "requirements-privacy.txt", "harness/suites"]
     enforced_by:
       - kind: ci_script
         ref: ci/validate_metadata.py

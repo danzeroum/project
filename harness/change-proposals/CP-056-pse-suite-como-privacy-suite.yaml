@@ -1,0 +1,58 @@
+# Mudança proposta: a PSE Suite passa a ser a régua da ficha privacy-suite.
+# Declarada ANTES de executada (ADR-004). Schema: ../schemas/change-proposal.schema.json
+schema_version: "1.1"
+metadata_version: "1.0"
+source_of_truth: true
+generated_from: null
+
+proposal:
+  id: CP-056
+  title: "A PSE Suite é a régua da privacy-suite: pin declarado, GAP-PRIV-SEM-PIN fechado, release ainda pendente"
+  author_kind: agent
+  created_at: "2026-12-02T12:00:00Z"
+  status: approved
+  capabilities_affected: []
+  components_affected: []
+
+  paths_affected:
+    - requirements-privacy.txt
+    - harness/suites/privacy-suite.yaml
+    - harness/stages.yaml
+    - governance/conformance-review.yaml
+    - docs/configuracao/config.json
+    - docs/configuracao/index.html
+    - docs/metadata-graph.md
+
+  risk_assessment:
+    level: high
+    risks:
+      - RISK-PRIV-001
+      - RISK-DEP-001
+    rationale: >
+      O DONO DECIDIU (02/12/2026, registrado no ADR-033): a PSE Suite é a régua principal deste
+      projeto. A ficha harness/suites/privacy-suite.yaml, declarada em agosto antes de haver régua,
+      passa a apontar para ela.
+      O QUE FECHA. Cláusula 1 (pin de fonte única): requirements-privacy.txt passa a existir com o pin
+      exato, e a ficha declara o caminho de instalação (install, direct-reference a TAG, a mesma forma
+      da qa-suite) sem restatar versão nem URL. GAP-PRIV-SEM-PIN fecha por cumprimento — a ficha
+      registra o fecho no cabeçalho e esta CP é o registro da decisão.
+      O QUE NÃO FECHA, E POR QUÊ. Cláusula 2 (release com manifesto): a pse-suite não tem tag desde a
+      v0.3.0 (conferido na API do GitHub em 02/12/2026); o caminho declarado não resolve até o dono
+      publicar a tag da versão pinada com o manifesto. GAP-PRIV-INEXISTENTE continua aberto, com a
+      mesma data (2027-03-02), reescrito para o fato atual: a régua existe e foi escolhida; falta só a
+      release. Fechá-lo agora seria afirmar uma âncora que ninguém confere.
+      POR QUE A FICHA SEGUE `planned`. `active` exige entrypoint, modos e laudo executados no CI; com o
+      caminho de instalação sem resolver, o CI instalaria nada e o consumo seria declarado sem
+      acontecer — o meio-termo que o schema existe para impedir. Ativar é a CP seguinte à tag.
+      POR QUE `high`. Escolhe a régua de privacidade do projeto: uma escolha errada aqui governa o que
+      todo laudo futuro mede.
+
+  required_gates:
+    - metadata-validation
+    - unit-tests
+
+  tests_required:
+    - tests/governance/test_contrato_regua_bites.py
+
+  human_approval_required: true
+  change_mode: pull_request
