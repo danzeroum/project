@@ -506,7 +506,11 @@ risks:
     # evita que a segunda seja esquecida por ter calendário próprio. Em 03/11/2026: ou existe
     # revisor independente e as CPs fecham pelo caminho direto, ou o risco é RE-ACEITO com data
     # nova. O schema exige `due` de risco `open`, então a data é trava e não convenção.
-    due: "2026-11-03"
+    # REDECIDIDO em 02/12/2026 (CP-052): o prazo de 03/11/2026 venceu e segue sem revisor humano independente (um colaborador só). Consequência medida: a
+    # dispensa da autoridade externa para BRANCH-SEM-CODE-OWNER e BRANCH-SEM-APROVACAO-EXIGIDA venceu em
+    # 03/11 e o atestado deixou de ser emitido desde 04/11 (expirou em 07/11). Re-aceito com data nova;
+    # o atestado só volta com a dispensa renovada em danzeroum/harness-authority OU com um segundo revisor.
+    due: "2027-03-02"
     controls:
       - kind: local_path
         ref: ci/verify_approval.py
@@ -539,7 +543,9 @@ risks:
     #
     # Mesma data do RISK-EXT-001 e do RISK-CHANGE-002, pela razão de sempre: calendário próprio é
     # como um risco é esquecido sozinho.
-    due: "2026-11-03"
+    # REDECIDIDO em 02/12/2026 (CP-052): o prazo de 03/11/2026 venceu e nenhuma das três respostas (a/b/c) foi escolhida até 03/11 e não houve derivado novo
+    # em incubação no período. Re-aceito com data nova, mesma data dos demais desta família.
+    due: "2027-03-02"
     controls:
       - kind: local_path
         ref: harness/change-proposals/CP-038-tres-achados-do-primeiro-derivado.yaml
@@ -552,7 +558,9 @@ risks:
     impact: high
     treatment: accept
     status: open
-    due: "2026-11-03"
+    # REDECIDIDO em 02/12/2026 (CP-052): o prazo de 03/11/2026 venceu e a lacuna depende do mesmo fato do RISK-CHANGE-002 (não há segundo aprovador).
+    # Re-aceito com data nova, na mesma data, para não ganhar calendário próprio.
+    due: "2027-03-02"
     owner: security_owner
     description: >
       Uma proposta de risco alto declara `human_approval_required: true`, e no instante em que seu

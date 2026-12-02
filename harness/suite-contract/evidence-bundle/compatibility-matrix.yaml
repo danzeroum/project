@@ -3,7 +3,8 @@
 #
 # Este arquivo É o assurance lock: a declaração do que evidência do produtor pode e não pode
 # provar NESTE repositório. A PR #2 da pse-suite foi mergeada em 2026-08-17T20:23:21Z — o produtor
-# está no main (443da92…), mas SEM release: não há tag v0.4.0, manifesto nem pin versionado.
+# está no main (0c300e7…, v0.22.0 — reconciliado em 02/12/2026 pela CP-052), mas SEM release: as tags
+# públicas param na v0.3.0; não há tag da v0.21/v0.22, manifesto de release ancorado nem pin versionado.
 # Estado: merged_unreleased. Bundle dele pode ser ANALISADO em fixture/preparação, nunca usado
 # como evidência de produção nem como fonte no CI estrito.
 schema_version: "1.0"
@@ -15,8 +16,8 @@ assurance_lock:
   candidate_reference:
     repository: danzeroum/pse-suite
     branch: main
-    commit: 443da92dbdb22a9af18aa6eebb51aac2da901458
-    adapter_source_commit: f19e593257b8480e7822795ba49a36f284963371
+    commit: 0c300e727a14b1e74288cb06ebabfbf17c57cec8
+    adapter_source_commit: 0c300e727a14b1e74288cb06ebabfbf17c57cec8
     state: merged_unreleased
     release_eligible: false
 

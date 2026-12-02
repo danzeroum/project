@@ -1,6 +1,10 @@
 # ADR-032 — Evidência de produtor PSE entra por matriz fechada, e a análise é fixture
 
 **Status:** accepted · **Data:** 2026-08-17 · **Proposta:** CP-051
+**Atualização (02/12/2026, CP-052):** a referência foi reconciliada com o `main` da pse-suite em
+`0c300e727a14…` (v0.22.0, adapter que lê a capability do catálogo) e os fixtures foram regenerados
+pelo adapter real. O estado continua `merged_unreleased`: as tags públicas param na v0.3.0. O texto
+abaixo descreve a decisão como foi tomada e não é reescrito.
 **Atualização (Sprint 6.2):** PR #2 da pse-suite mergeada em 17/08/2026 20:23:21 UTC — estado do
 produtor movido de `candidate_not_merged` para `merged_unreleased`.
 
