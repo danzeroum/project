@@ -1,0 +1,66 @@
+# Mudança proposta: a referência da pse-suite avança para a v0.24.0 e acompanha a correção do adapter.
+# Declarada ANTES de executada (ADR-004). Schema: ../schemas/change-proposal.schema.json
+schema_version: "1.1"
+metadata_version: "1.0"
+source_of_truth: true
+generated_from: null
+
+proposal:
+  id: CP-053
+  title: "Referência da pse-suite em b5ed2a6 (v0.24.0): fixtures pelo adapter corrigido e hash canônico do ADR-002"
+  author_kind: agent
+  created_at: "2026-12-02T07:00:00Z"
+  status: approved
+  capabilities_affected: []
+  components_affected: []
+
+  paths_affected:
+    - harness/suite-contract/evidence-bundle/compatibility-matrix.yaml
+    - harness/suite-contract/evidence-bundle/README.md
+    - harness/suite-contract/evidence-bundle/fixtures/candidate-valid.json
+    - harness/suite-contract/evidence-bundle/fixtures/candidate-local.json
+    - harness/suite-contract/evidence-bundle/fixtures/candidate-no-commit.json
+    - architecture/adr/index.yaml
+    - architecture/adr/ADR-032-evidence-bundle-candidate.md
+    - tests/governance/test_candidate_adapter_reference.py
+    - tests/governance/test_assurance_evidence_contract.py
+    - docs/configuracao/config.json
+    - docs/configuracao/index.html
+
+  risk_assessment:
+    level: medium
+    risks:
+      - RISK-DEP-001
+      - RISK-PRIV-001
+    rationale: >
+      O QUE MUDOU NO PRODUTOR. Depois da CP-052 (que fixou 0c300e7…, v0.22.0), a pse-suite mergeou a
+      v0.22.1, a v0.23.0 e a v0.24.0 (main b5ed2a6…). A v0.22.1 corrigiu dois defeitos reais do adapter
+      que tornavam os fixtures desta matriz um retrato de comportamento errado: (1) o hash canônico era
+      calculado de um jeito diferente do contrato do common-controls (ADR-002 de lá: documento
+      {"evidence_bundle": ...}, removendo só integrity.canonical_hash, separadores compactos), então
+      todo bundle saía "hash não confere" no consumidor do contrato; (2) o suite_commit vinha do commit
+      do ALVO auditado, não da suíte — por isso, na CP-052, o SHA dos fixtures coincidia com o da
+      pse-suite: o alvo era um fixture da própria pse-suite. Agora ele vem do contexto.
+      O QUE ESTA CP FAZ. Fixtures regenerados pelo adapter real, com a pse-suite instalada em
+      b5ed2a6…, suite_commit declarado no contexto e sem o campo opcional scope_coverage (fora do
+      schema antigo, emissão opt-in). A matriz aponta commit e adapter_source_commit para b5ed2a6…; a
+      asserção ADR-032-A16 e a mordida M39 acompanham. A função hash_canonico dos testes passa a
+      reproduzir o ADR-002 — o teste continua exigindo que o hash de cada fixture confira e que
+      adulterar commit ou assertion o quebre.
+      O QUE NÃO MUDA. Estado merged_unreleased e release_eligible: false: não há tag publicada desde
+      a v0.3.0 (as tags v0.21.0–v0.24.0 dependem do dono). Nenhuma situação da matriz muda de
+      expected. Os fixtures continuam sem main/latest e sem URL, e não contêm dado pessoal (o alvo é
+      um fixture sintético da pse-suite).
+      POR QUE `medium`. Troca de referência de dependência com mudança de algoritmo de integridade nos
+      testes; não re-aceita risco nem mexe em gate.
+
+  required_gates:
+    - metadata-validation
+    - unit-tests
+
+  tests_required:
+    - tests/governance/test_candidate_adapter_reference.py
+    - tests/governance/test_assurance_evidence_contract.py
+
+  human_approval_required: true
+  change_mode: pull_request

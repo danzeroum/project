@@ -2008,11 +2008,11 @@ adrs:
         risk: RISK-META-001
         description: "M39 — a matriz declara o adapter_source_commit: source commit divergente é acusado — bundle que não saiu do adapter mergeado não é evidência do produtor declarado."
         files: ["harness/suite-contract/evidence-bundle/compatibility-matrix.yaml"]
-        pattern: "adapter_source_commit: 0c300e727a14b1e74288cb06ebabfbf17c57cec8"
+        pattern: "adapter_source_commit: b5ed2a67b82c8a24f3764006b7ac1572a3314240"
         mutation:
           op: substituir_texto
           alvo: harness/suite-contract/evidence-bundle/compatibility-matrix.yaml
-          de: "0c300e727a14b1e74288cb06ebabfbf17c57cec8"
+          de: "b5ed2a67b82c8a24f3764006b7ac1572a3314240"
           para: "0000000000000000000000000000000000000000"
       - id: ADR-032-A17
         kind: file_matches

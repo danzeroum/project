@@ -2,7 +2,7 @@
 
 Estas mordidas amarram o *assurance lock* aos fixtures: o estado e o adapter_source_commit
 declarados na matriz são os dos fixtures, o hash canônico de cada fixture é o do produtor real
-(json.dumps sort_keys, ensure_ascii=False — a serialização canônica do adapter), e a classificação
+(ADR-002 do common-controls, que o adapter segue desde a v0.22.1), e a classificação
 de cada fixture é exatamente a que a matriz declara. Nenhum fixture é aceitável em produção ou CI
 estrito; o lugar dele é fixture/preparação — ou nenhum, se for local, sem SHA ou de source
 divergente.
@@ -10,6 +10,8 @@ divergente.
 Reconciliação pós-merge (Sprint 6.2): a PR #2 foi mergeada (main 443da92…, source f19e593…).
 Reconciliação de 02/12/2026 (CP-052): o produtor avançou até a v0.22.0 (main e source 0c300e7…) e os
 fixtures foram regenerados pelo adapter real; o estado continua merged_unreleased — merge no main não é release publicado, e released exige metadados.
+Reconciliação da CP-053 (02/12/2026): v0.24.0 (main e suite_commit b5ed2a6…). A v0.22.1 corrigiu o adapter: o
+hash canônico passou ao ADR-002 e o suite_commit passou a vir do contexto, não do commit do alvo.
 
 A matriz é a autoridade de estado; estes testes são o elo que impede a matriz e os fixtures de
 divergirem sem ninguém notar.
@@ -29,9 +31,9 @@ REPO = Path(__file__).resolve().parent.parent.parent
 MATRIZ = REPO / "harness/suite-contract/evidence-bundle/compatibility-matrix.yaml"
 FIXTURES = REPO / "harness/suite-contract/evidence-bundle/fixtures"
 
-COMMIT_MAIN = "0c300e727a14b1e74288cb06ebabfbf17c57cec8"
-SOURCE_ADAPTER = "0c300e727a14b1e74288cb06ebabfbf17c57cec8"
-# Desde a CP-052 main e source coincidem; a mutação "commit divergente" precisa de um SHA que de fato
+COMMIT_MAIN = "b5ed2a67b82c8a24f3764006b7ac1572a3314240"
+SOURCE_ADAPTER = "b5ed2a67b82c8a24f3764006b7ac1572a3314240"
+# Desde a CP-052 main e source coincidem (o suite_commit vem do contexto: o commit da suíte instalada); a mutação "commit divergente" precisa de um SHA que de fato
 # diverge — o adapter anterior (f19e593…, CP-051). Usar COMMIT_MAIN aqui faria a mordida não morder.
 SOURCE_ANTERIOR = "f19e593257b8480e7822795ba49a36f284963371"
 
@@ -55,9 +57,15 @@ def bundle(nome: str) -> dict:
 
 
 def hash_canonico(d: dict) -> str:
-    """A serialização canônica do adapter: json.dumps(sort_keys, ensure_ascii=False), utf-8."""
-    interno = {k: v for k, v in d.items() if k != "integrity"}
-    canonical = json.dumps(interno, sort_keys=True, ensure_ascii=False)
+    """Hash canônico do contrato (ADR-002 do common-controls), o mesmo do adapter desde a v0.22.1.
+
+    Sobre o DOCUMENTO {"evidence_bundle": ...}, removendo SÓ integrity.canonical_hash; JSON UTF-8 com
+    chaves ordenadas, separadores compactos, ensure_ascii=False e allow_nan=False."""
+    interno = json.loads(json.dumps(d))
+    if isinstance(interno.get("integrity"), dict):
+        interno["integrity"].pop("canonical_hash", None)
+    canonical = json.dumps({"evidence_bundle": interno}, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False, allow_nan=False)
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
@@ -104,7 +112,7 @@ def test_o_fecho_de_situacoes_e_completo_e_fechado():
 
 
 def test_o_commit_do_fixture_e_o_adapter_source_commit():
-    """candidate-valid.json é DO adapter mergeado — source 0c300e7…, o SHA que a matriz declara
+    """candidate-valid.json é DO adapter mergeado — source b5ed2a6…, o SHA que a matriz declara
     como adapter_source_commit (M39)."""
     b = bundle("candidate-valid.json")
     assert b["producer"]["suite_commit"] == SOURCE_ADAPTER
