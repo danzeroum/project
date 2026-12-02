@@ -1,6 +1,10 @@
 # ADR-032 — Evidência de produtor PSE entra por matriz fechada, e a análise é fixture
 
 **Status:** accepted · **Data:** 2026-08-17 · **Proposta:** CP-051
+**Atualização (02/12/2026, CP-053):** referência em `b5ed2a67b82c…` (v0.24.0). A v0.22.1 corrigiu o
+adapter: hash canônico pelo ADR-002 do common-controls e `suite_commit` vindo do contexto (o commit da
+suíte instalada), não mais do commit do alvo. Fixtures regenerados pelo adapter real; estado ainda
+`merged_unreleased`.
 **Atualização (02/12/2026, CP-052):** a referência foi reconciliada com o `main` da pse-suite em
 `0c300e727a14…` (v0.22.0, adapter que lê a capability do catálogo) e os fixtures foram regenerados
 pelo adapter real. O estado continua `merged_unreleased`: as tags públicas param na v0.3.0. O texto

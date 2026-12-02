@@ -3,7 +3,7 @@
     "schema_version": "evidence-bundle/v1-draft",
     "producer": {
       "suite_id": "pse-suite",
-      "suite_version": "0.22.0",
+      "suite_version": "0.24.0",
       "source_schema": "laudo-pse-1.0",
       "catalog_hash": "sha256:c5e0c2573812efdd8d07def79e700545102f69654bbd5c421acc320d4eeaeab0",
       "local_execution": false,
@@ -22,437 +22,455 @@
       {
         "id": "E-00",
         "status": "passed",
-        "evidence_fingerprint": "sha256:56766bf3115c071faacd279c07faa09face8d224ac7d2b7db23fe0d04c5a57da",
+        "evidence_fingerprint": "sha256:754a17ee5510ad8b5d1add22f5712478084fffaf9ca9a18d0ebe5e451741af63",
         "capability": "ethics.automated-decision-scope",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "E-04",
         "status": "passed",
-        "evidence_fingerprint": "sha256:aa08ba71ebb7823f66a0617b9e294b9f830213899139931b31f875cd46271a2e",
+        "evidence_fingerprint": "sha256:2623fc5a0cd4991e32409f234b2517cbe17b7ca5f03c55108284c939d12ee0bd",
         "capability": "ethics.human-in-the-loop",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "E-05",
         "status": "passed",
-        "evidence_fingerprint": "sha256:2eec117ac7f444d5e36200bb2fe13618e7ac24d92f27e56af9fd3d79701599ec",
+        "evidence_fingerprint": "sha256:c86e670a30f1c683df16215397c4fc2fc597ede3b93682e7824f93a4ec2d8b01",
         "capability": "ethics.discrimination-proxy",
-        "executed_at": "2026-12-02T00:32:29Z"
-      },
-      {
-        "id": "E-06",
-        "status": "passed",
-        "evidence_fingerprint": "sha256:fd05656290503f19f136134908a5e26c55b5077ec759c5e58588d829e1efad5d",
-        "capability": "ethics.fairness-disparity",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "E-07",
         "status": "passed",
-        "evidence_fingerprint": "sha256:456bd8d2ce3bcc62b205a330a7291e62b9fbd9550f2ff71fa9a8817e7eb60582",
+        "evidence_fingerprint": "sha256:28121031dd46b94b11dcca4b7c2ef50ac01495656bdbda7c362d9e6d8c32aabd",
         "capability": "ethics.model-card",
-        "executed_at": "2026-12-02T00:32:29Z"
-      },
-      {
-        "id": "E-08",
-        "status": "passed",
-        "evidence_fingerprint": "sha256:ba1da33bd93c8039ced9bacc8dab9562a3c6d5f754f30ac1c99bcbb014b1044c",
-        "capability": "ethics.lineage-traceability",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "E-10",
         "status": "passed",
-        "evidence_fingerprint": "sha256:a2e7028449b64ee6fe25d80babd6a179adb305d1775b99875efeaa9499656a85",
+        "evidence_fingerprint": "sha256:117e6e41b3467ef87c435a8b1288a482e9be92b4e958015cd10668caaed0ede9",
         "capability": "ethics.uncertainty-quantification",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "E-11",
         "status": "passed",
-        "evidence_fingerprint": "sha256:fb57a541516146c1228f4d586a0a17b856ceec9211f2c131d278a46923c9b398",
+        "evidence_fingerprint": "sha256:ab6e1a70024177b6ef13e73e105fda871d5ee680f8309a7d2f191f6e60b53df7",
         "capability": "ethics.llm-prompt-pii-redaction",
-        "executed_at": "2026-12-02T00:32:29Z"
-      },
-      {
-        "id": "E-12",
-        "status": "passed",
-        "evidence_fingerprint": "sha256:c8823df838a887170845fc901c7c4b7b08e72ce4e3c27e874c6617f761deef36",
-        "capability": "ethics.derived-anonymity-claim",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "E-13",
         "status": "passed",
-        "evidence_fingerprint": "sha256:1bfb223d2b65aa6a5e8bb13dd4e636980238b1603a9b4e06ce4a39a9cd327178",
+        "evidence_fingerprint": "sha256:df577f4f317a71f29916d946b2f6eac8857976c1551f84bf060d841a0b5b3e1d",
         "capability": "ethics.undeclared-dependency-host",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "P-01",
         "status": "passed",
-        "evidence_fingerprint": "sha256:2629bf528fac5802ea90100c11d3c0b90d590ede39f9cf8e38f48cf826c16755",
+        "evidence_fingerprint": "sha256:fafaf0996f9389cc443d5629295dad8f2b78266a90f48c4c308fed6a1752697a",
         "capability": "privacy.log-pii-masking",
-        "executed_at": "2026-12-02T00:32:29Z"
-      },
-      {
-        "id": "P-02",
-        "status": "passed",
-        "evidence_fingerprint": "sha256:cf73ebdc630d525c3ae3b5ce5b020e121962b800dd4d87ecbe6b80e89bf2ceff",
-        "capability": "privacy.retention-purge-job",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "P-03",
         "status": "passed",
-        "evidence_fingerprint": "sha256:347d85044d27f96356da313e7c057d3673ed92ddd1c5cb20ff28fb59cede193f",
+        "evidence_fingerprint": "sha256:0ddc36ec903fbe6b7546a42039a6083560dd363454c4c478f792dcae8fbe3eec",
         "capability": "privacy.soft-delete-elimination",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "P-04",
-        "status": "passed",
-        "evidence_fingerprint": "sha256:54e125e980405473f48dd91314ceab42ac1a58655dec60e9d5532e548cd38208",
+        "status": "failed",
+        "evidence_fingerprint": "sha256:4da0096328995a3a6cc89e542b0cdcac25f63d53cb8d3da01701e9788bfd9a7a",
         "capability": "privacy.data-catalog-liveness",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z",
+        "reason": "Sem inventario (campo -> classe, dono, finalidade, base legal, retencao) nenhum outro controle de privacidade opera.",
+        "details": {
+          "summary": "Catalogo de dados ausente",
+          "dimension": "data",
+          "severity": "high"
+        }
       },
       {
         "id": "P-06",
         "status": "passed",
-        "evidence_fingerprint": "sha256:9b809d0635bfa517b3e6fb01d99ad7afba14c886994ff4e21add4e37c7739237",
+        "evidence_fingerprint": "sha256:4b08b190b53979655cb77e14aed0f18aeb93fd191d7e98a68359726be3e3f90b",
         "capability": "privacy.pseudonymization-key-segregation",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "P-07",
-        "status": "passed",
-        "evidence_fingerprint": "sha256:f178578441cb57dc11c96e7dd621f745e2f9994c0c77afe02ee51551a4514138",
+        "status": "failed",
+        "evidence_fingerprint": "sha256:d0de67d11821d1b7cb6855f263569db73a76e3648d2b8278f78460b4fabb640b",
         "capability": "privacy.consent-granularity",
-        "executed_at": "2026-12-02T00:32:29Z"
-      },
-      {
-        "id": "P-08",
-        "status": "passed",
-        "evidence_fingerprint": "sha256:8d2ca0bfe4003e9b9571a716c9745dc40c683d8584d9f62c71fac03e10c98c13",
-        "capability": "privacy.sensitive-legal-basis",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z",
+        "reason": "Nenhum modelo em tests/qa/consent-model.yaml. Sem finalidades declaradas nao ha como saber a que o titular consentiu — nem para registrar, nem para revogar.",
+        "details": {
+          "summary": "Modelo de consentimento ausente",
+          "dimension": "api",
+          "severity": "high"
+        }
       },
       {
         "id": "P-09",
         "status": "passed",
-        "evidence_fingerprint": "sha256:a741cae39da7a9734e460a0a26221fc68e3ae3a71976e45adaca2eb9859b02f9",
+        "evidence_fingerprint": "sha256:710448d8a85db0d4ad65411016078d8ff33299e8f3cd0dc28b32b7700200b7ac",
         "capability": "privacy.k-anonymity",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "P-13",
         "status": "passed",
-        "evidence_fingerprint": "sha256:99bc62a25028de39b850c057ca65ecaa9b84ffa14d6514cdb04eddd46e7bf544",
+        "evidence_fingerprint": "sha256:d30f3d25c439cd406d9551e3d38998eaaddc1a4fceee303b385dc3c387786720",
         "capability": "privacy.consent-prechecked",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "P-14",
         "status": "passed",
-        "evidence_fingerprint": "sha256:92ce037d5eaf25bee63469e1613c68ca08e06c75c8cd3fb5d73740c5c94c3875",
+        "evidence_fingerprint": "sha256:f004556f8a994707091691a627f13a75488d2d8a4af7db5e68ff05e142bb3140",
         "capability": "privacy.client-storage-pii",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "P-17",
         "status": "passed",
-        "evidence_fingerprint": "sha256:45a736e30e778c324895eb20bb8e137b354c96ed4a7a278f25cb80b994de602d",
+        "evidence_fingerprint": "sha256:39a66ef9c93dbca3417271f02a8e22eb1ed127d7e7d47e93d7785a03256956ea",
         "capability": "privacy.sensitive-search-filter",
-        "executed_at": "2026-12-02T00:32:29Z"
-      },
-      {
-        "id": "P-18",
-        "status": "passed",
-        "evidence_fingerprint": "sha256:95363226d7f935ebcebb14685a8a14407298263a6cd59806e1f04a04a2bfab17",
-        "capability": "privacy.field-encryption-managed-key",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "P-20",
         "status": "passed",
-        "evidence_fingerprint": "sha256:fa5682752f59c56fce586e8f7d23c43c92a588cdeebbd4e11b122fed8dde62c2",
+        "evidence_fingerprint": "sha256:e593550a941799bdb92e321817178c02d49bdab6b9a20deb9ac6d8f1a34fc502",
         "capability": "privacy.unkeyed-hash-anonymization",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-04",
         "status": "passed",
-        "evidence_fingerprint": "sha256:a8caca5cb730923e298f0e98035dd8f34e3596d2032a94a5f19e2d9ca7f78775",
+        "evidence_fingerprint": "sha256:54d75382940685bfbad9a01f1283a2bf0897a82f34a3116f703d039a585e5b62",
         "capability": "security.third-party-dpa",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-05",
         "status": "passed",
-        "evidence_fingerprint": "sha256:ce509c8ff798fa6538e73e92c4b7b10d87b1fb1df6dbc93f8b834043c6eb0ff2",
+        "evidence_fingerprint": "sha256:9ff34b06cb8d5cde5478d129164ccd3255cc9ce3cc1cd3af55719511a787c0c3",
         "capability": "security.egress-payload",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-06",
         "status": "passed",
-        "evidence_fingerprint": "sha256:6ec9e319aeb1704f73944108568b57dbd891966aab8d8bbf7403038444359add",
+        "evidence_fingerprint": "sha256:3e491c96e5c9abde14f575b017fca26f3bb5037ef338e7d1990af8d4b1b0d433",
         "capability": "security.hardcoded-credential",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-08",
         "status": "passed",
-        "evidence_fingerprint": "sha256:5b483c1cf2240410cc3bb01ae6f3648cab27e2592815899d4020cbe383008ee4",
+        "evidence_fingerprint": "sha256:e32d8c08502ff9662017b28624c8266ad359ba10bb593e3f2d2bfd19517a12b8",
         "capability": "security.international-transfer",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-09",
         "status": "passed",
-        "evidence_fingerprint": "sha256:1f129f14ad6c3ed5bfd776177e4804f98b0f8bc1449733ce70ab439d8af9f058",
+        "evidence_fingerprint": "sha256:9b00753eb71c9f9af58bcfb22bd5784ea7df17910ffda0c1b71f5fc7050c8fca",
         "capability": "security.client-token-persistence",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-10",
         "status": "passed",
-        "evidence_fingerprint": "sha256:cbf36dcdd87990b0c858e03c831dcca3c435e46b75db30e0d1bf08ac772e4026",
+        "evidence_fingerprint": "sha256:07816c29ba61108c5527cf0c2226c9dabcf000a7347678bb456e9bf9d34d19fe",
         "capability": "security.prompt-injection",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-11",
         "status": "passed",
-        "evidence_fingerprint": "sha256:1f91cee0717cfd19a93d42cee118817e810c1dc5f53f6935509f7b59688adf41",
+        "evidence_fingerprint": "sha256:2d40d4c03201916b22f38fcbb86b1ee7e1d4e1a838d3acb735e3e5aed671512b",
         "capability": "security.model-output-sink",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-13",
         "status": "passed",
-        "evidence_fingerprint": "sha256:8c0b4f97121e695c2547065d468ec79a3f9435430a6bb3f3a9b424f489964c87",
+        "evidence_fingerprint": "sha256:996d3be77efc5fbd26104c46275d58205e4aecdded38da1e7323c4b74a836ccd",
         "capability": "security.stack-trace-exposure",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-14",
         "status": "passed",
-        "evidence_fingerprint": "sha256:1513cb3f925ef95b51c54d512bafdc964530749dcb9c687e68e5031e97155042",
+        "evidence_fingerprint": "sha256:06f1bbd3715034d12246ca5288bfdfcf487a984054a828630ebc0d4b5b7d8d67",
         "capability": "security.prod-dump-restore",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
       },
       {
         "id": "S-15",
         "status": "passed",
-        "evidence_fingerprint": "sha256:ab5a7dafa64cff8321ef7f787270f44cd10aea9b55f4ad521084e43a149640ac",
+        "evidence_fingerprint": "sha256:c692c0d3c4f8b5559ff7553f559e295af500ecf6142d3f3a074ddfdecaede9de",
         "capability": "security.db-role-least-privilege",
-        "executed_at": "2026-12-02T00:32:29Z"
+        "executed_at": "2026-12-02T06:44:42Z"
+      },
+      {
+        "id": "E-08",
+        "status": "skipped",
+        "evidence_fingerprint": "sha256:09ba8c43a4364a9af50dd7b4fdcb01e6d100cf1f4310201ae636bd575f8e6df0",
+        "capability": "ethics.lineage-traceability",
+        "executed_at": "2026-12-02T06:44:42Z",
+        "reason": "nenhum tratamento de dado pessoal a rastrear: o catalogo nao declara campo personal/sensitive (catalogo em si e cobrado por P-04)"
+      },
+      {
+        "id": "P-02",
+        "status": "skipped",
+        "evidence_fingerprint": "sha256:5169e98824df016c7b171e727c7b9467609d6bbabcb0d7f26644a69abe4d0509",
+        "capability": "privacy.retention-purge-job",
+        "executed_at": "2026-12-02T06:44:42Z",
+        "reason": "catalogo de dados ausente — cobrado por P-04"
+      },
+      {
+        "id": "P-08",
+        "status": "skipped",
+        "evidence_fingerprint": "sha256:a9feab0bd0b065eabd5bb6c83df862ef38bea1b7443e198bad6c322b63a11a4a",
+        "capability": "privacy.sensitive-legal-basis",
+        "executed_at": "2026-12-02T06:44:42Z",
+        "reason": "catalogo de dados ausente — cobrado por P-04"
       },
       {
         "id": "P-15",
         "status": "skipped",
-        "evidence_fingerprint": "sha256:14bb3bfe25def9b2bf204b9ca696391e48d8e1f8d0d735a22afb9f2afe6bbc08",
+        "evidence_fingerprint": "sha256:233cbe27b213ac8feb32df7a03b7c35375552b1356f2b8e116001b4db20c9f99",
         "capability": "privacy.training-feature-purpose",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "nenhuma chamada de treino no codigo — nao ha feature a confrontar com o catalogo"
       },
       {
         "id": "P-16",
         "status": "skipped",
-        "evidence_fingerprint": "sha256:8368c6f0cc071e6d07756cf6ade1d17d5977b8e344f42e736626cba0ecfecbc2",
+        "evidence_fingerprint": "sha256:98858b3f130bcb18602bd16e9e7e41813639324c362efc15981d34c70d894939",
         "capability": "privacy.training-dataset-governance",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "nenhuma chamada de treino no codigo — nao ha dataset de treino a inventariar"
+      },
+      {
+        "id": "P-18",
+        "status": "skipped",
+        "evidence_fingerprint": "sha256:d142486859940a9a056cd91aedfb2c139cc84b4161671ee66e1aa19f6ca428da",
+        "capability": "privacy.field-encryption-managed-key",
+        "executed_at": "2026-12-02T06:44:42Z",
+        "reason": "catalogo de dados ausente — cobrado por P-04; sem inventario nao ha campo sensivel a confrontar"
       },
       {
         "id": "P-19",
         "status": "skipped",
-        "evidence_fingerprint": "sha256:d6dc9d88a13346fdfc632f080895a6c3225c86094eb66ea5622a948d492ea51c",
+        "evidence_fingerprint": "sha256:58eb8cf19c5a9df1bea1617127bd52092f148b3ed918d58c2101aeba845b7288",
         "capability": "privacy.event-log-crypto-shredding",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "nenhuma producao de evento em barramento append-only no codigo — nao ha registro imutavel a confrontar com o direito de eliminacao"
       },
       {
         "id": "S-12",
         "status": "skipped",
-        "evidence_fingerprint": "sha256:de1ed57455553986992b9e58f02790421f33e74120a7caca8d887a4b143b8bc0",
+        "evidence_fingerprint": "sha256:9e2448d0c5e5d4aa9acaaf09951040744e1d58eeece8196df6d91af63d5f2b98",
         "capability": "security.x-ethics-ontology",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "nenhum arquivo se declara contrato de API (sem chave `openapi` nem `swagger` de topo) — nao ha contrato a confrontar"
       },
       {
         "id": "S-16",
         "status": "skipped",
-        "evidence_fingerprint": "sha256:784beb4fb8e6808fa0186d15c900d308be2c8c5b3cf08fbdc94eeb7ca62d4a2e",
+        "evidence_fingerprint": "sha256:3169b02aade83257d1efc15d1f5848fe2ade73917b38229f484901a8daf67820",
         "capability": "security.data-residency",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "nenhuma politica de residencia de dados declarada (`data_residency` na config ou no manifesto) — sem promessa nao ha o que confrontar, e supor uma jurisdicao seria a suite decidindo pelo consumidor"
       },
       {
         "id": "S-22",
         "status": "skipped",
-        "evidence_fingerprint": "sha256:6c59fd010344c2ca384b23425bcbe6e36327a4fcd883bce68f3576c5e7dcf3c1",
+        "evidence_fingerprint": "sha256:a8291f31fda4a7eec1fdc991f5b5b9f5b0165dc1510e92d30856b92aa1e53c74",
         "capability": "security.purpose-legal-basis-binding",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "nenhuma finalidade entra no servidor: nenhum ponto do codigo le `X-Purpose` nem chave equivalente da requisicao. Sem lugar onde a finalidade chegue nao ha lugar onde a base legal possa ser exigida — e declarar finalidades sem le-las e defeito de propagacao, que e de S-07"
+      },
+      {
+        "id": "E-06",
+        "status": "errored",
+        "evidence_fingerprint": "sha256:6399aefb5f1d01b02f383d95843558a7382dbec00067f3bb07f1404a504df540",
+        "capability": "ethics.fairness-disparity",
+        "executed_at": "2026-12-02T06:44:42Z",
+        "reason": "dataset de avaliacao ausente: nenhum `fairness_dataset` declarado em pse-config.yaml. Fairness sem dados representativos e teatro, e a suite nao sai procurando qual arquivo seria o dataset"
+      },
+      {
+        "id": "E-12",
+        "status": "errored",
+        "evidence_fingerprint": "sha256:2fc4567857d59553c5280b322869dbe9d34c319498183b47aeb52b4031e186d8",
+        "capability": "ethics.derived-anonymity-claim",
+        "executed_at": "2026-12-02T06:44:42Z",
+        "reason": "exportacao de derivado (embedding/hash) encontrada, mas nao ha catalogo de dados para dizer se a origem e pessoal — sem inventario a alegacao de anonimato nao e verificavel (catalogo cobrado por P-04)"
       },
       {
         "id": "E-01",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:636c9cf3b9b1e539b1a57639b76a8808b437bd0b235cf5a5421ab812b894164a",
+        "evidence_fingerprint": "sha256:387d69f622dd9cd2c74070ea7e3be0ee9d4fcc1d20ced45ef7664d8e20f50989",
         "capability": "ethics.decision-explanation",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "E-02",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:f70314527a856512cd229a394913f1c91748db720d75ed92043d98b4e165d258",
+        "evidence_fingerprint": "sha256:0c8e583dd248a0a35c995c9ab4dc9c12a457ec64acfed2c471ad42dd4cebdd49",
         "capability": "ethics.decision-log",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "E-03",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:c99a16c31e9d44a894860fb74c84e7493183021e90a3e5a52a51be4b4aac1152",
+        "evidence_fingerprint": "sha256:a6ab24713dab4c7f223dd90d55c66a19bdff4c0f5e9c1f63bc45d1ee99f31c6e",
         "capability": "ethics.contestation-endpoint",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "E-09",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:a76e8494d9358b4fc03c68c0e67af12a442eb859cfcf59d0b594105e1ba8bd5f",
+        "evidence_fingerprint": "sha256:741fffcc1690a925e8abd3a017421e3759679dea919ce471b67093c554ddd593",
         "capability": "ethics.kill-switch",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "P-05",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:a567bda59c593c94c24ea3fa90e34d8084f16f1ace531c5c420903e31eab7287",
+        "evidence_fingerprint": "sha256:6507fd1532dcc2fbfb5d99f2fbca817c006c974abd51bce0f5394d53815cc04a",
         "capability": "privacy.dto-minimization",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "P-10",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:4728c9e713bb300f185f7ef2a8a0cd17ffe20f1e1d54e362de944a1ad875eede",
+        "evidence_fingerprint": "sha256:833c4ba8a7c38ae2a0e2adf3aafc48af9f7980434a9b74e1a686ccebc76a620f",
         "capability": "privacy.portability-endpoint",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "P-11",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:41556c64845e265283dafa7921567bb3118a6e4690662c5949a22fafab2ee9f3",
+        "evidence_fingerprint": "sha256:3704026468e42c232ce8f579290bc36f96e907f64546b3616df66f85d5657e52",
         "capability": "privacy.oracle-resource",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "P-22",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:3349c9570c9b784a1bce6006e892a833f5867486c1ac395054aae5c3c2819801",
+        "evidence_fingerprint": "sha256:a208fd7bc0f4aad14cbecad5e268095756e7acdc1550520ca79cffe3756ebc41",
         "capability": "privacy.consent-before-trackers",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "P-23",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:220d8e9829dafcf3c212f2b78a79e8902196f807be01336391e3e91e7669f26a",
+        "evidence_fingerprint": "sha256:d7f53fb2ab2f2977515e62e86fd3419fc0696eb8701b9894ad33692dc2268274",
         "capability": "privacy.pii-in-transit-url",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "P-24",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:ff827f2f586de373b54e02255bd26f1e4f27d2820d449b987a56dc9bf511ceea",
+        "evidence_fingerprint": "sha256:2a89335e0185cd5f985f69c78b798e25b2fe065ffd216cf02b520f00ede137a7",
         "capability": "privacy.published-file-metadata",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-01",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:8f5f30628f6a552cd0861d565f465ae674776fc8de42f6ff3f6136743583f267",
+        "evidence_fingerprint": "sha256:f112c0564f60832b559e0db8f8cf774bc0039f659d49d200bdf6163f20ed2a12",
         "capability": "security.bola-idor",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-02",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:60ddd125034532c3f49c881a6947b44fa0513f64c7312124c0284ab36a8f2cca",
+        "evidence_fingerprint": "sha256:ab5b351caff679acc81995416f837d8d2641e6845c3994d7d2b712f9c22c1a3f",
         "capability": "security.rate-limit",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-03",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:3de794b46ed2046517af2be5b0a80e86f5a24bdbe57e3cdabc2aadbc69fe434c",
+        "evidence_fingerprint": "sha256:073ae3b6444cba41adadd914d76089970387a4d32b17db0c29d753aec036435f",
         "capability": "security.pii-in-error",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-07",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:8c2661c1fe0f57519e98806417c6e0f9fd548abd8e882b58d983a5a78b8e621c",
+        "evidence_fingerprint": "sha256:3522154f616688adb9dad157308c314b9245d2873cca2daec297d7e8ba9aa00f",
         "capability": "security.purpose-audit-log",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-17",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:1b214cd2a63f4bab5991fdbd2a61d5d9c7870beecfac2069926c708f45dd3a72",
+        "evidence_fingerprint": "sha256:32b42e74f25db9d60dbd2cab97983e9dbf2a9d98b80fcf18bd10d0eb457e3d0e",
         "capability": "security.session-cookie-flags",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-18",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:4ed2286f71b347e2b076bc84eb3cbafce20b59d28ef42619801f979e51367ecb",
+        "evidence_fingerprint": "sha256:5b40b1bf0f071e5aafd55557c09990d0ef4327c01649ee58bc0bb9d84b3057b8",
         "capability": "security.frontend-third-party",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-19",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:156ced6a47828d92f86447dd80b1f429f8dbd2f6a5572189737a855ce7066fb3",
+        "evidence_fingerprint": "sha256:85f5fa9643d1e1ef57ce4696848f53087b04f9ce4cb008d543d53e6a716a7511",
         "capability": "security.security-headers",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-20",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:295e749b04e01078638deff15d0ca779c554c7d35b58314e90e229f1e35fe76f",
+        "evidence_fingerprint": "sha256:f864cc7af94d65d246984ea9b1c8ebe932693aee4240a292761a403e1ee1981d",
         "capability": "security.client-served-credential",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       },
       {
         "id": "S-21",
         "status": "not_assessed",
-        "evidence_fingerprint": "sha256:7d8410d5d17bf9e639a44f0815fcd62e8c0cc12b3d4bff3e72a465d5df510444",
+        "evidence_fingerprint": "sha256:609bf0fda23296b27270918638ee96fe4e4d87e45d997971f4960c76596b561a",
         "capability": "security.sourcemap-production",
-        "executed_at": "2026-12-02T00:32:29Z",
+        "executed_at": "2026-12-02T06:44:42Z",
         "reason": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
       }
     ],
     "integrity": {
-      "canonical_hash": "sha256:ca2baf2d75664ad3a93964019f12f676ae04e3289ee1bcabc397674bb8f844d2"
+      "canonical_hash": "sha256:f5dbfdec7ce7b40bc6ec44f70caf6faa8d96b8dbec76152b20475bdf2bc97193"
     }
   }
 }
