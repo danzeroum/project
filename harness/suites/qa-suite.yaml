@@ -116,7 +116,7 @@ suite:
     - id: GAP-QA-EXIT-ZERO
       clause: envelope-com-3-estados
       description: >
-        REAGENDADO, e o motivo mudou de lugar — o que é exatamente o que um gap datado existe
+        REAGENDADO em 02/12/2026 (CP-052). Conferido na qa-suite (main c34aee8, sem commits desde 07/08/2026): o pyproject expõe webqa-sondar e webqa-veredicto, mas ainda não o entrypoint `webqa` com `inventario`/`auditar`. A causa do texto abaixo continua valendo. Texto original: REAGENDADO, e o motivo mudou de lugar — o que é exatamente o que um gap datado existe
         para tornar visível. A metade da régua está PAGA: `webqa-veredicto` traduz os três
         estados em código de saída (0 · 10 · 20 · 30), o laudo carrega `verdict` e
         `inconclusivo` carimbados pela MESMA função que decide o exit, e o preflight virou sinal
@@ -128,15 +128,15 @@ suite:
         gap sai no dia em que `webqa` existir; até lá, avisa sem reprovar, e o estado fica no
         ledger.
       declared_at: "2026-08-06"
-      due: "2026-11-03"
+      due: "2027-03-02"
       risk: RISK-WEBQA-001
 
     - id: GAP-QA-FONTE-UNICA
       clause: pin-fonte-unica
       description: >
-        A versão é espelhada em tests/qa/config.yaml:standard_version. O espelho é conferido por
+        REAGENDADO em 02/12/2026 (CP-052). Fato novo para a decisão: a qa-suite (main c34aee8) não lê `standard_version` em código nenhum — o espelho em tests/qa/config.yaml serve só à conferência I3, o que torna viável removê-lo numa CP própria (mexe no contrato WEBQA_CONSUMER_CONTRACT §2 e no I3). Texto original: A versão é espelhada em tests/qa/config.yaml:standard_version. O espelho é conferido por
         igualdade (I3), o que o torna tolerável e não correto: continuam existindo dois lugares
         onde a versão aparece, e a conferência é o que impede a deriva — não a estrutura.
       declared_at: "2026-08-06"
-      due: "2026-11-03"
+      due: "2027-03-02"
       risk: RISK-DEP-001

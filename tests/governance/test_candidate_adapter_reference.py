@@ -7,8 +7,9 @@ de cada fixture é exatamente a que a matriz declara. Nenhum fixture é aceitáv
 estrito; o lugar dele é fixture/preparação — ou nenhum, se for local, sem SHA ou de source
 divergente.
 
-Reconciliação pós-merge (Sprint 6.2): a PR #2 foi mergeada (main 443da92…, source f19e593…), e o
-estado é merged_unreleased — merge no main não é release publicado, e released exige metadados.
+Reconciliação pós-merge (Sprint 6.2): a PR #2 foi mergeada (main 443da92…, source f19e593…).
+Reconciliação de 02/12/2026 (CP-052): o produtor avançou até a v0.22.0 (main e source 0c300e7…) e os
+fixtures foram regenerados pelo adapter real; o estado continua merged_unreleased — merge no main não é release publicado, e released exige metadados.
 
 A matriz é a autoridade de estado; estes testes são o elo que impede a matriz e os fixtures de
 divergirem sem ninguém notar.
@@ -28,8 +29,11 @@ REPO = Path(__file__).resolve().parent.parent.parent
 MATRIZ = REPO / "harness/suite-contract/evidence-bundle/compatibility-matrix.yaml"
 FIXTURES = REPO / "harness/suite-contract/evidence-bundle/fixtures"
 
-COMMIT_MAIN = "443da92dbdb22a9af18aa6eebb51aac2da901458"
-SOURCE_ADAPTER = "f19e593257b8480e7822795ba49a36f284963371"
+COMMIT_MAIN = "0c300e727a14b1e74288cb06ebabfbf17c57cec8"
+SOURCE_ADAPTER = "0c300e727a14b1e74288cb06ebabfbf17c57cec8"
+# Desde a CP-052 main e source coincidem; a mutação "commit divergente" precisa de um SHA que de fato
+# diverge — o adapter anterior (f19e593…, CP-051). Usar COMMIT_MAIN aqui faria a mordida não morder.
+SOURCE_ANTERIOR = "f19e593257b8480e7822795ba49a36f284963371"
 
 
 # ── utilidades ────────────────────────────────────────────────────────────────────────────────
@@ -100,7 +104,7 @@ def test_o_fecho_de_situacoes_e_completo_e_fechado():
 
 
 def test_o_commit_do_fixture_e_o_adapter_source_commit():
-    """candidate-valid.json é DO adapter mergeado — source f19e593…, o SHA que a matriz declara
+    """candidate-valid.json é DO adapter mergeado — source 0c300e7…, o SHA que a matriz declara
     como adapter_source_commit (M39)."""
     b = bundle("candidate-valid.json")
     assert b["producer"]["suite_commit"] == SOURCE_ADAPTER
@@ -186,7 +190,7 @@ def test_released_exige_metadados_verificaveis():
 def test_source_commit_divergente_e_bloqueado():
     """M39 — bundle que não saiu do adapter mergeado não é evidência do produtor declarado."""
     b = bundle("candidate-valid.json")
-    b["producer"]["suite_commit"] = COMMIT_MAIN
+    b["producer"]["suite_commit"] = SOURCE_ANTERIOR
     assert classificar(b) == "blocked"
     assert situacoes()["SIT-ADAPTER-COMMIT-MISMATCH"]["scope"] == "strict_ci"
 
@@ -217,7 +221,7 @@ def test_nenhum_fixture_contem_url_de_repositorio():
 def test_hash_reage_a_commit_trocado(tmp_path: Path):
     """Trocar o suite_commit muda o hash canônico — o elo com a matriz se rompe."""
     b = bundle("candidate-valid.json")
-    b["producer"]["suite_commit"] = COMMIT_MAIN
+    b["producer"]["suite_commit"] = SOURCE_ANTERIOR
     assert b["integrity"]["canonical_hash"] != hash_canonico(b)
 
 

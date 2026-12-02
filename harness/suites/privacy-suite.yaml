@@ -48,20 +48,20 @@ suite:
     - id: GAP-PRIV-SEM-PIN
       clause: pin-fonte-unica
       description: >
-        `requirements-privacy.txt` ainda não existe: a ficha declara o LUGAR da versão antes de
+        REAGENDADO em 02/12/2026 (CP-052). Fato novo: a candidata a régua de privacidade é a pse-suite (v0.22.0 no main, sem tag publicada). Adotá-la como esta ficha é decisão do dono; até lá requirements-privacy.txt continua sem existir. Texto original: `requirements-privacy.txt` ainda não existe: a ficha declara o LUGAR da versão antes de
         haver versão. É deliberado — decidir o lugar antes do conteúdo é o que impede a v0.1 de
         nascer com a versão espalhada, que é o GAP-QA-FONTE-UNICA da qa-suite. O gap existe para
         que 'planned' não vire o rótulo que dispensa a cláusula 1 para sempre.
       declared_at: "2026-08-06"
-      due: "2026-11-03"
+      due: "2027-03-02"
       risk: RISK-PRIV-001
 
     - id: GAP-PRIV-INEXISTENTE
       clause: release-com-manifesto
       description: >
-        A régua não existe: não há v0.1 publicada, portanto não há manifesto a ancorar. O gap
+        REAGENDADO em 02/12/2026 (CP-052). Fato novo: a pse-suite existe (v0.22.0, main 0c300e7) mas não tem release com tag desde a v0.3.0 — ADR-032: merge no main não é release, então a cláusula continua descumprida. Texto original: A régua não existe: não há v0.1 publicada, portanto não há manifesto a ancorar. O gap
         cobre a cláusula 2 enquanto o consumo é inativo, e vence junto com os da qa-suite para
         que a decisão sobre as duas réguas seja tomada de uma vez, e não uma de cada vez.
       declared_at: "2026-08-06"
-      due: "2026-11-03"
+      due: "2027-03-02"
       risk: RISK-PRIV-001

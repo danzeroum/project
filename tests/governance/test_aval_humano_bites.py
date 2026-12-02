@@ -80,8 +80,8 @@ def test_risco_SEM_data_BLOQUEIA(repo_copy, run_auditor):
     """
     alvo = repo_copy / "governance/risk-register.yaml"
     texto = alvo.read_text(encoding="utf-8")
-    assert '    due: "2026-11-03"\n    owner: security_owner' in texto
-    alvo.write_text(texto.replace('    due: "2026-11-03"\n    owner: security_owner',
+    assert '    due: "2027-03-02"\n    owner: security_owner' in texto
+    alvo.write_text(texto.replace('    due: "2027-03-02"\n    owner: security_owner',
                                   "    owner: security_owner", 1), encoding="utf-8")
 
     achados = _achados(repo_copy, run_auditor)

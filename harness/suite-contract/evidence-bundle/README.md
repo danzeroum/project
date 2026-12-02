@@ -7,8 +7,8 @@
 ## O que é
 
 Um **bundle de evidência** é um `evidence-bundle/v1 draft` produzido pela pse-suite. A PR #2 foi
-mergeada em 17/08/2026 20:23:21 UTC — o produtor está no `main` da pse-suite (commit
-`443da92d…`), mas **sem release**: não existe tag `v0.4.0`, manifesto de release ou pin
+mergeada em 17/08/2026 20:23:21 UTC; em 02/12/2026 (CP-052) a referência foi reconciliada com o
+`main` atual da pse-suite (commit `0c300e7…`, v0.22.0), ainda **sem release**: não existe tag `v0.4.0`, manifesto de release ou pin
 versionado. O estado declarado é **`merged_unreleased`** no `compatibility-matrix.yaml` (o
 *assurance lock*).
 
@@ -61,8 +61,12 @@ satisfaz controle algum nem entra como evidência de produção.** `CTRL-DEP-001
 
 ## Fixtures
 
-- `fixtures/candidate-valid.json` — bundle do adapter mergeado (source commit `f19e5932…`),
-  hash canônico determinístico. Uso permitido: fixture/preparação.
+- `fixtures/candidate-valid.json` — bundle do adapter mergeado (source commit `0c300e7…`,
+  pse-suite v0.22.0, 58 assertions), hash canônico determinístico. Uso permitido:
+  fixture/preparação. Regenerado em 02/12/2026 (CP-052) pelo adapter real:
+  `pse` sobre `tests/fixtures/consumidor_bom` da pse-suite → `pse evidence-bundle` com
+  `tests/contract/fixtures/context-strict.json`; o `no-commit` é o mesmo bundle sem
+  `suite_commit`, com o hash canônico recalculado (o adapter recusa laudo sem commit).
 - `fixtures/candidate-local.json` — mesmo produtor, `local_execution: true` (status restritos a
   `not_assessed`). Bloqueado no CI estrito.
 - `fixtures/candidate-no-commit.json` — produtor sem `suite_commit`. Bloqueado: proveniência sem

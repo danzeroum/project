@@ -210,7 +210,7 @@ def test_auditor_morde_release_sem_hash(repo_copy: Path, run_auditor):
 def test_auditor_morde_source_commit_divergente(repo_copy: Path, run_auditor):
     """ADR-032-A16 (M39): a matriz perde o adapter_source_commit — source divergente fica
     desprotegido."""
-    subs(repo_copy / MATRIZ, "f19e593257b8480e7822795ba49a36f284963371",
+    subs(repo_copy / MATRIZ, "0c300e727a14b1e74288cb06ebabfbf17c57cec8",
          "0000000000000000000000000000000000000000")
     code, achados = run_auditor("audit_governance", repo_copy)
     assert code == 1
