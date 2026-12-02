@@ -2083,7 +2083,7 @@
         }
       ],
       "group": "governança",
-      "example": "sha256:f77ea316a9accf6ae53d64fd66195043cbe816a9995376bf1c6f435bac183391"
+      "example": "sha256:93c54f4f88b0cc459e9b3727c60a370b9c4ba477ab03c233abfa599523a92867"
     },
     {
       "pattern": "^(/[^/]*)*$",
@@ -2254,7 +2254,7 @@
         }
       ],
       "group": "identidade",
-      "example": "sha256:f77ea316a9accf6ae53d64fd66195043cbe816a9995376bf1c6f435bac183391"
+      "example": "sha256:93c54f4f88b0cc459e9b3727c60a370b9c4ba477ab03c233abfa599523a92867"
     },
     {
       "pattern": "^harness/releases/v[0-9]+\\.[0-9]+\\.[0-9]+\\.manifest\\.json$",
@@ -4609,7 +4609,7 @@
       },
       {
         "path": "architecture/adr/index.yaml",
-        "sha256": "c91dec0809bfa5087c698c390ed145703473f4caf37ef2fa81af7f038639f366"
+        "sha256": "a46b4c5830a1a5ad8c715f2ab277ea876484bbd1760d1e326e37e0536bd60d0f"
       },
       {
         "path": "architecture/components.yaml",
@@ -4769,7 +4769,7 @@
       },
       {
         "path": "governance/conformance-review.yaml",
-        "sha256": "25e21bdd830426887459444276578a97d9aa1af32f8246703a9eefe5dc15f22a"
+        "sha256": "fc27697782ac8313a4eb4579c891f5a2295f6374e744166752b1604add66f217"
       },
       {
         "path": "governance/data-inventory.yaml",
@@ -5072,7 +5072,7 @@
         "sha256": "92bde6e8055c324985b7cdeb183c22a8b88a165b3fea4c0e9e007a9755a7c1e4"
       }
     ],
-    "inputs_fingerprint": "sha256:4fd137a7cc2ddd304b5ac8231d14a1c45a68693cc8877b9446eca9bb686ea55c",
+    "inputs_fingerprint": "sha256:cce53c3ab964530d1cc51d8ca30a2446b9e1d5f71a0f106a50cf184a987111ce",
     "commit": {
       "embedded": false,
       "onde": "harness/reports/config-report.json"
