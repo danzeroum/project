@@ -2105,7 +2105,7 @@
         }
       ],
       "group": "governança",
-      "example": "sha256:17907b2bcc0a7d41888502046b77f7674530bac06ae528a8deab2c8e75ad3812"
+      "example": "sha256:59a383efe8b5db1a4d2b6157c529384833ff36396e1e6abd4a597c8e06b5a142"
     },
     {
       "pattern": "^(/[^/]*)*$",
@@ -2305,7 +2305,7 @@
         }
       ],
       "group": "identidade",
-      "example": "sha256:17907b2bcc0a7d41888502046b77f7674530bac06ae528a8deab2c8e75ad3812"
+      "example": "sha256:59a383efe8b5db1a4d2b6157c529384833ff36396e1e6abd4a597c8e06b5a142"
     },
     {
       "pattern": "^harness/releases/v[0-9]+\\.[0-9]+\\.[0-9]+\\.manifest\\.json$",
@@ -3751,6 +3751,7 @@
         "artifacts": [
           "tests/qa",
           "requirements-qa.txt",
+          "requirements-privacy.txt",
           "harness/suites"
         ],
         "enforced_by": 4
@@ -4382,16 +4383,7 @@
       {
         "id": "GAP-PRIV-INEXISTENTE",
         "clause": "release-com-manifesto",
-        "description": "REAGENDADO em 02/12/2026 (CP-052). Fato novo: a pse-suite existe (v0.22.0, main 0c300e7) mas não tem release com tag desde a v0.3.0 — ADR-032: merge no main não é release, então a cláusula continua descumprida. Texto original: A régua não existe: não há v0.1 publicada, portanto não há manifesto a ancorar. O gap cobre a cláusula 2 enquanto o consumo é inativo, e vence junto com os da qa-suite para que a decisão sobre as duas réguas seja tomada de uma vez, e não uma de cada vez.\n",
-        "declared_at": "2026-08-06",
-        "due": "2027-03-02",
-        "risk": "RISK-PRIV-001",
-        "suite": "privacy-suite"
-      },
-      {
-        "id": "GAP-PRIV-SEM-PIN",
-        "clause": "pin-fonte-unica",
-        "description": "REAGENDADO em 02/12/2026 (CP-052). Fato novo: a candidata a régua de privacidade é a pse-suite (v0.22.0 no main, sem tag publicada). Adotá-la como esta ficha é decisão do dono; até lá requirements-privacy.txt continua sem existir. Texto original: `requirements-privacy.txt` ainda não existe: a ficha declara o LUGAR da versão antes de haver versão. É deliberado — decidir o lugar antes do conteúdo é o que impede a v0.1 de nascer com a versão espalhada, que é o GAP-QA-FONTE-UNICA da qa-suite. O gap existe para que 'planned' não vire o rótulo que dispensa a cláusula 1 para sempre.\n",
+        "description": "ATUALIZADO em 02/12/2026 (CP-056). A régua EXISTE e foi ESCOLHIDA: é a pse-suite, pinada em requirements-privacy.txt. O que falta é só a cláusula 2: não há tag v0.24.0 com manifesto publicado (as tags param na v0.3.0) — ação do dono, com o comando no MANIFESTO-v0.24.0.md da pse-suite. Ao existir: ancorar a release (release.anchored: true, manifest_path) e fechar este gap. REAGENDADO antes em 02/12/2026 (CP-052). Fato novo da época: a pse-suite existe (v0.22.0, main 0c300e7) mas não tem release com tag desde a v0.3.0 — ADR-032: merge no main não é release, então a cláusula continua descumprida. Texto original: A régua não existe: não há v0.1 publicada, portanto não há manifesto a ancorar. O gap cobre a cláusula 2 enquanto o consumo é inativo, e vence junto com os da qa-suite para que a decisão sobre as duas réguas seja tomada de uma vez, e não uma de cada vez.\n",
         "declared_at": "2026-08-06",
         "due": "2027-03-02",
         "risk": "RISK-PRIV-001",
@@ -4897,7 +4889,7 @@
       },
       {
         "path": "governance/conformance-review.yaml",
-        "sha256": "cf854978697cbebea546cd763c5a1669902690090d20659f5e6606ac440ac0d6"
+        "sha256": "0725b47bc4dc1a7464e76e389908d94bea0ffb8e894f76ac779bcfc70e27f5b5"
       },
       {
         "path": "governance/data-inventory.yaml",
@@ -5161,7 +5153,7 @@
       },
       {
         "path": "harness/stages.yaml",
-        "sha256": "090171de8ef63147924f109ec8ebad480e0d399ad15a08f8106f02a131c59065"
+        "sha256": "a9b349a20809b239fb94fa26916ae36a8ea4b9213e9e1070011be4ee8ad8791f"
       },
       {
         "path": "harness/suite-contract/contract-v1/contract-manifest.json",
@@ -5173,7 +5165,7 @@
       },
       {
         "path": "harness/suites/privacy-suite.yaml",
-        "sha256": "c37398361e6a6f246c19a369819e20d95c6b4f01a1774faf62dca8ffc4d655eb"
+        "sha256": "476c0b6e6bc2827ef023a200f6a836a7581339b08ca71a7ac6fed66407cc89ba"
       },
       {
         "path": "harness/suites/qa-suite.yaml",
@@ -5208,7 +5200,7 @@
         "sha256": "92bde6e8055c324985b7cdeb183c22a8b88a165b3fea4c0e9e007a9755a7c1e4"
       }
     ],
-    "inputs_fingerprint": "sha256:3125ae908b542ea632d837e06f7cbea19ea79c372435793e0175c876903feda4",
+    "inputs_fingerprint": "sha256:352345cd0b9f1b6f63154a3120fdf52b87d373e3d3e6d8471fb21d2677f21c89",
     "commit": {
       "embedded": false,
       "onde": "harness/reports/config-report.json"
