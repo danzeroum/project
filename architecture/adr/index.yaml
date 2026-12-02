@@ -2026,3 +2026,25 @@ adrs:
           alvo: harness/suite-contract/evidence-bundle/compatibility-matrix.yaml
           de: "expected: not_satisfied"
           para: "expected: satisfied"
+  - id: ADR-033
+    title: "A evidência organizacional do projeto sai por um exportador declarativo, e a PSE Suite é a régua principal"
+    status: proposed
+    file: architecture/adr/ADR-033-exportador-de-evidencia-do-projeto.md
+    related_risks: [RISK-META-001, RISK-PRIV-001, RISK-DEP-001]
+    assertions:
+      - id: ADR-033-A1
+        kind: path_present
+        severity: medium
+        risk: RISK-META-001
+        description: "A proposta existe como arquivo: o ADR com C4, cenário e trade-offs, e a CP em draft que o registra."
+        paths:
+          - architecture/adr/ADR-033-exportador-de-evidencia-do-projeto.md
+          - harness/change-proposals/CP-054-exportador-de-evidencia-do-projeto.yaml
+      - id: ADR-033-A2
+        kind: path_absent
+        severity: high
+        risk: RISK-PRIV-001
+        description: "Enquanto o ADR-033 for só proposta, o exportador e o mapa NÃO existem: implementar sem aceitar o ADR (CP aprovada pelo dono) é acusado. Ao aceitar, esta asserção é trocada pelas do Fiscal do ADR."
+        paths:
+          - ci/export_project_evidence.py
+          - harness/evidence/project-evidence-map.yaml

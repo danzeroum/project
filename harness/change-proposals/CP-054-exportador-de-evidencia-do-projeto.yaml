@@ -1,0 +1,48 @@
+# Mudança proposta: arquitetura do exportador de evidência organizacional (ADR-033, proposed).
+# Declarada ANTES de executada (ADR-004). Schema: ../schemas/change-proposal.schema.json
+#
+# DRAFT de propósito: esta proposta registra só a ARQUITETURA. A implementação (exportador, mapa,
+# testes de mordida, asserções do ADR) entra numa CP própria, aprovada pelo dono, que aceita o
+# ADR-033. Nada de código em ci/ nem em harness/evidence/ é tocado aqui.
+schema_version: "1.1"
+metadata_version: "1.0"
+source_of_truth: true
+generated_from: null
+
+proposal:
+  id: CP-054
+  title: "Arquitetura do exportador de evidência do projeto para o common-controls (PSE Suite como régua principal)"
+  author_kind: agent
+  created_at: "2026-12-02T08:00:00Z"
+  status: draft
+  capabilities_affected: []
+  components_affected: []
+
+  paths_affected:
+    - architecture/adr/ADR-033-exportador-de-evidencia-do-projeto.md
+    - architecture/adr/index.yaml
+    - harness/change-proposals/CP-054-exportador-de-evidencia-do-projeto.yaml
+
+  risk_assessment:
+    level: medium
+    risks:
+      - RISK-META-001
+      - RISK-PRIV-001
+      - RISK-DEP-001
+    rationale: >
+      O common-controls exige 12 artefatos de projeto (source: project) para 12 dos 20 controles, e
+      nada neste repositório os produz. O ADR-033 propõe um exportador DECLARATIVO (mapa como dado,
+      validador por nome do contrato, classificação fail-closed em que ausência, vencimento ou
+      condição não comprovada nunca vira passed) e registra a decisão do dono de 02/12/2026: a PSE
+      Suite é a régua principal; outras suítes entram pelo mesmo evidence-bundle. Também registra
+      três lacunas medidas no contrato do common-controls (documento sem schema, sem amarração ao
+      commit do sujeito, sem frescor para artefato de projeto), a pedir lá. `medium` porque fixa a
+      forma de uma superfície nova de evidência; não muda gate, risco aceito nem dependência.
+
+  required_gates:
+    - metadata-validation
+
+  tests_required: []
+
+  human_approval_required: true
+  change_mode: pull_request
